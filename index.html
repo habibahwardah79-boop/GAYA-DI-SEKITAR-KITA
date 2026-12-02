@@ -1,0 +1,3662 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gaya di Sekitar Kita - Media Belajar Interaktif IPAS Kelas IV</title>
+  <meta name="description" content="Media Pembelajaran Interaktif IPAS Fase B Kelas IV SD tentang pengertian gaya, 4 pengaruh gaya, dan 5 macam gaya lengkap dengan simulasi dan kuis." />
+  <meta property="og:title" content="Gaya di Sekitar Kita - Media Belajar Interaktif IPAS Kelas IV" />
+  <meta property="og:description" content="Media Pembelajaran Interaktif IPAS Fase B Kelas IV SD tentang pengertian gaya, 4 pengaruh gaya, dan 5 macam gaya lengkap dengan simulasi dan kuis." />
+  <meta property="og:type" content="website" />
+  <style>
+    :root {
+      --bg-canvas: #F4F7FB;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #EEF3F9;
+      --bg-stage: #F8FAFC;
+      --border-hairline: #CBD5E1;
+      --border-soft: #E2E8F0;
+      --text-primary: #0F172A;
+      --text-secondary: #334155;
+      --text-muted: #64748B;
+      --accent-primary: #0284C7;
+      --accent-primary-hover: #0369A1;
+      --accent-primary-soft: #E0F2FE;
+      --accent-success: #059669;
+      --accent-success-soft: #ECFDF5;
+      --accent-warn: #D97706;
+      --accent-warn-soft: #FFFBEB;
+      --accent-force: #DC2626;
+      --accent-force-soft: #FEF2F2;
+      --accent-gold: #F59E0B;
+      --radius-xl: 22px;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-card: 0 4px 20px rgba(15, 23, 42, 0.06);
+      --shadow-lift: 0 8px 24px rgba(2, 132, 199, 0.14);
+      --transition: 180ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: #E0F2FE;
+      background-image:
+        radial-gradient(circle at 12% 14%, rgba(253, 224, 71, 0.55) 0%, transparent 32%),
+        radial-gradient(circle at 88% 18%, rgba(134, 239, 172, 0.45) 0%, transparent 34%),
+        radial-gradient(circle at 82% 84%, rgba(253, 186, 116, 0.42) 0%, transparent 34%),
+        radial-gradient(circle at 15% 86%, rgba(125, 211, 252, 0.5) 0%, transparent 36%),
+        linear-gradient(155deg, #BAE6FD 0%, #FEF9C3 48%, #D1FAE5 100%);
+      background-attachment: fixed;
+      color: var(--text-primary);
+      font-family: "Plus Jakarta Sans", "Nunito", "Segoe UI", system-ui, -apple-system, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--accent-primary);
+      outline-offset: 2px;
+    }
+
+    .app-shell {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Top Bar (3-zone contract) */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .topbar.is-hidden {
+      display: none;
+    }
+
+    .topbar-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand-title {
+      font-weight: 800;
+      font-size: 1.08rem;
+      color: var(--text-primary);
+      white-space: nowrap;
+      flex-shrink: 0;
+      letter-spacing: -0.015em;
+    }
+
+    .topbar-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .topbar-meta strong {
+      color: var(--text-primary);
+      font-weight: 700;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .progress-track {
+      height: 4px;
+      width: 100%;
+      background: var(--bg-subtle);
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #0284C7, #0EA5E9);
+      width: 0%;
+      transition: width 280ms ease;
+    }
+
+    /* Main Stage */
+    .main-stage {
+      flex: 1;
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 22px 20px 28px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .page-card {
+      background: linear-gradient(180deg, #FFFFFF 0%, #FCFEFF 100%);
+      border: 2px solid #93C5FD;
+      border-radius: var(--radius-xl);
+      box-shadow: 0 10px 32px rgba(2, 132, 199, 0.12);
+      padding: 28px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      animation: pageEnter 220ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes pageEnter {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .page-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .page-kicker {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--accent-primary);
+      margin-bottom: 4px;
+      letter-spacing: 0.01em;
+    }
+
+    h1, h2, h3 {
+      margin: 0;
+      color: var(--text-primary);
+      text-wrap: balance;
+      letter-spacing: -0.015em;
+    }
+
+    h1 {
+      font-size: clamp(1.6rem, 2.8vw, 2.25rem);
+      line-height: 1.2;
+      font-weight: 800;
+    }
+
+    h2 {
+      font-size: clamp(1.3rem, 2.1vw, 1.65rem);
+      line-height: 1.25;
+      font-weight: 700;
+    }
+
+    h3 {
+      font-size: 1.1rem;
+      line-height: 1.35;
+      font-weight: 700;
+    }
+
+    p {
+      margin: 0;
+      color: var(--text-secondary);
+    }
+
+    .lead-text {
+      font-size: 1.05rem;
+      line-height: 1.65;
+      color: var(--text-primary);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 10px 20px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color var(--transition), border-color var(--transition), transform var(--transition), box-shadow var(--transition), color var(--transition);
+      text-decoration: none;
+      user-select: none;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-primary {
+      background: var(--accent-primary);
+      color: #FFFFFF;
+      box-shadow: 0 2px 6px rgba(2, 132, 199, 0.25);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-primary-hover);
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.32);
+    }
+
+    .btn-secondary {
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      border-color: var(--border-hairline);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: #E2E8F0;
+    }
+
+    .btn-outline {
+      background: #FFFFFF;
+      color: var(--text-primary);
+      border-color: var(--border-hairline);
+    }
+
+    .btn-outline:hover:not(:disabled) {
+      background: var(--bg-subtle);
+      border-color: #94A3B8;
+    }
+
+    .btn-success {
+      background: var(--accent-success);
+      color: #FFFFFF;
+      box-shadow: 0 2px 6px rgba(5, 150, 105, 0.25);
+    }
+
+    .btn-success:hover:not(:disabled) {
+      background: #047857;
+    }
+
+    .btn-force {
+      background: var(--accent-force);
+      color: #FFFFFF;
+      box-shadow: 0 2px 6px rgba(220, 38, 38, 0.25);
+    }
+
+    .btn-force:hover:not(:disabled) {
+      background: #B91C1C;
+    }
+
+    .btn-lg {
+      min-height: 54px;
+      padding: 12px 36px;
+      font-size: 1.125rem;
+      border-radius: var(--radius-md);
+    }
+
+    .btn-sm {
+      min-height: 38px;
+      padding: 6px 14px;
+      font-size: 0.875rem;
+    }
+
+    /* Bottom Nav Bar */
+    .bottom-nav {
+      position: sticky;
+      bottom: 0;
+      z-index: 25;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .bottom-nav.is-hidden {
+      display: none;
+    }
+
+    .bottom-nav-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .bottom-nav-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Layout Helpers */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .two-col-equal {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .stage-box {
+      background: linear-gradient(180deg, #EFF8FF 0%, #E0F2FE 100%);
+      border: 1.5px solid #BAE6FD;
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .canvas-frame {
+      background: #FFFFFF;
+      border: 1px solid #BAE6FD;
+      border-radius: var(--radius-md);
+      padding: 12px;
+      background-image:
+        linear-gradient(to right, rgba(14, 165, 233, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(14, 165, 233, 0.08) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+
+    .info-block {
+      background: linear-gradient(180deg, #FFFDF2 0%, #FEFCE8 100%);
+      border: 1.5px solid #FDE68A;
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .narration-box {
+      background: linear-gradient(135deg, #E0F2FE 0%, #F0F9FF 100%);
+      border: 1px solid #BAE6FD;
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      color: #0C4A6E;
+      font-size: 0.98rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .narration-icon {
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .alt-caption {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    /* Feedback Boxes */
+    .feedback-box {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-hairline);
+      font-size: 0.95rem;
+      line-height: 1.5;
+      margin-top: 6px;
+    }
+
+    .feedback-box.is-hidden {
+      display: none;
+    }
+
+    .feedback-success {
+      background: var(--accent-success-soft);
+      border-color: #A7F3D0;
+      color: #065F46;
+    }
+
+    .feedback-warn {
+      background: var(--accent-warn-soft);
+      border-color: #FDE68A;
+      color: #92400E;
+    }
+
+    .feedback-info {
+      background: var(--accent-primary-soft);
+      border-color: #BAE6FD;
+      color: #075985;
+    }
+
+    .feedback-icon {
+      flex-shrink: 0;
+      font-weight: 800;
+      font-size: 1.1rem;
+      line-height: 1.3;
+    }
+
+    /* Cover P01 */
+    .cover-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 18px 14px;
+      gap: 20px;
+      cursor: pointer;
+    }
+
+    .cover-title {
+      font-size: clamp(2.15rem, 4.6vw, 3.35rem);
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.12;
+    }
+
+    .cover-subtitle {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--accent-primary);
+    }
+
+    .cover-author {
+      font-size: 0.96rem;
+      color: var(--text-muted);
+      margin-top: 8px;
+    }
+
+    .cover-svg-box {
+      width: 100%;
+      max-width: 740px;
+      background: #FFFFFF;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      box-shadow: var(--shadow-card);
+    }
+
+    /* Menu P02 */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .menu-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      min-height: 196px;
+      transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition), background-color var(--transition);
+    }
+
+    .menu-card:hover {
+      border-color: var(--accent-primary);
+      background: #F8FAFC;
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-lift);
+    }
+
+    .menu-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .menu-num {
+      font-weight: 800;
+      font-size: 0.88rem;
+      color: var(--accent-primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .menu-check {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--accent-success);
+    }
+
+    .menu-art-box {
+      width: 56px;
+      height: 56px;
+      border-radius: 12px;
+      background: var(--bg-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .menu-card-title {
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .menu-card-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    /* Panduan P03 */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .step-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px;
+      background: var(--bg-stage);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+    }
+
+    .step-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--accent-primary);
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .button-legend {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+      padding: 14px 18px;
+      background: var(--bg-subtle);
+      border-radius: var(--radius-md);
+      font-size: 0.94rem;
+      color: var(--text-primary);
+    }
+
+    /* P04 Pemantik & Tujuan */
+    .goals-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .goal-card {
+      padding: 18px;
+      background: var(--bg-stage);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* Interactive Options */
+    .option-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      padding: 12px 16px;
+      min-height: 46px;
+      background: #FFFFFF;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      transition: background-color var(--transition), border-color var(--transition);
+    }
+
+    .option-btn:hover:not(:disabled) {
+      background: var(--bg-subtle);
+      border-color: var(--accent-primary);
+    }
+
+    .option-btn.is-correct {
+      background: var(--accent-success-soft);
+      border-color: var(--accent-success);
+      color: #065F46;
+    }
+
+    .option-btn.is-wrong {
+      background: var(--accent-force-soft);
+      border-color: var(--accent-force);
+      color: #991B1B;
+    }
+
+    /* P05 Classification Cards */
+    .classify-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 12px;
+      background: #FFFFFF;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+    }
+
+    .classify-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .classify-thumb {
+      width: 46px;
+      height: 46px;
+      border-radius: 8px;
+      background: var(--bg-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .classify-actions {
+      display: flex;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    /* P06 4 Panels */
+    .panels-4 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .anim-panel {
+      background: #FFFFFF;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      cursor: pointer;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .anim-panel:hover {
+      border-color: var(--accent-primary);
+      box-shadow: 0 4px 14px rgba(2, 132, 199, 0.1);
+    }
+
+    .anim-panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .anim-effect-label {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--accent-primary);
+      min-height: 24px;
+    }
+
+    /* P07 Friction Tracks */
+    .track-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .track-row {
+      background: #FFFFFF;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .track-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.95rem;
+    }
+
+    .interactive-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      user-select: none;
+      touch-action: none;
+    }
+
+    /* P10 Mind Map */
+    .mindmap-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .mindmap-center {
+      text-align: center;
+      padding: 14px 24px;
+      background: linear-gradient(135deg, #0284C7, #0369A1);
+      color: #FFFFFF;
+      border-radius: var(--radius-md);
+      font-size: 1.35rem;
+      font-weight: 800;
+      max-width: 280px;
+      margin: 0 auto;
+      box-shadow: 0 6px 16px rgba(2, 132, 199, 0.25);
+    }
+
+    .mindmap-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .mindmap-branch {
+      background: var(--bg-stage);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .force-mini-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .force-mini-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 10px;
+      background: #FFFFFF;
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      font-size: 0.9rem;
+    }
+
+    /* Q2 & Q3 Drag and Drop + Click to Match */
+    .bank-area {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 14px;
+      background: var(--bg-subtle);
+      border: 1.5px dashed var(--border-hairline);
+      border-radius: var(--radius-md);
+      min-height: 68px;
+    }
+
+    .drag-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      background: #FFFFFF;
+      border: 1.5px solid var(--accent-primary);
+      border-radius: var(--radius-sm);
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      cursor: grab;
+      user-select: none;
+      transition: transform var(--transition), background-color var(--transition), border-color var(--transition);
+    }
+
+    .drag-chip:hover {
+      background: var(--accent-primary-soft);
+      transform: translateY(-1px);
+    }
+
+    .drag-chip.is-picked {
+      background: var(--accent-primary);
+      color: #FFFFFF;
+    }
+
+    .match-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .match-slot {
+      background: #FFFFFF;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: border-color var(--transition), background-color var(--transition);
+    }
+
+    .match-slot.is-over {
+      border-color: var(--accent-primary);
+      background: var(--accent-primary-soft);
+    }
+
+    .drop-zone {
+      min-height: 48px;
+      border: 1.5px dashed var(--border-hairline);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--bg-stage);
+      cursor: pointer;
+    }
+
+    .drop-zone.has-item {
+      border-style: solid;
+      border-color: var(--accent-primary);
+      background: var(--accent-primary-soft);
+    }
+
+    .drop-zone.is-locked {
+      border-style: solid;
+      border-color: var(--accent-success);
+      background: var(--accent-success-soft);
+    }
+
+    .group-grid-5 {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+    }
+
+    .group-col {
+      background: #FFFFFF;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-height: 190px;
+      cursor: pointer;
+      transition: border-color var(--transition), background-color var(--transition);
+    }
+
+    .group-col.is-over {
+      border-color: var(--accent-primary);
+      background: var(--accent-primary-soft);
+    }
+
+    .group-col-head {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border-soft);
+      text-align: center;
+    }
+
+    .group-col-title {
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: var(--text-primary);
+    }
+
+    .group-items {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .placed-chip {
+      padding: 8px 10px;
+      background: var(--accent-primary-soft);
+      border: 1px solid var(--accent-primary);
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .placed-chip.is-locked {
+      background: var(--accent-success-soft);
+      border-color: var(--accent-success);
+      color: #065F46;
+    }
+
+    .chip-remove {
+      background: transparent;
+      border: none;
+      font-weight: 800;
+      cursor: pointer;
+      color: var(--text-secondary);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    /* Referensi P11 (Tanpa gambar, kontras tinggi, huruf besar) */
+    .ref-list {
+      margin: 0;
+      padding-left: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      font-size: 1.15rem;
+      line-height: 1.65;
+      color: var(--text-primary);
+    }
+
+    .ref-list li {
+      padding: 12px 14px;
+      background: var(--bg-stage);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-sm);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(15, 23, 42, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.is-hidden {
+      display: none;
+    }
+
+    .modal-dialog {
+      background: #FFFFFF;
+      border-radius: var(--radius-lg);
+      max-width: 520px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.22);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .text-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 14px;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      font-size: 0.95rem;
+      color: var(--text-primary);
+      background: #FFFFFF;
+    }
+
+    .score-summary {
+      background: var(--bg-stage);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .score-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .score-cell {
+      background: #FFFFFF;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    @media (max-width: 960px) {
+      .two-col, .two-col-equal, .menu-grid, .goals-grid, .mindmap-grid, .score-grid {
+        grid-template-columns: 1fr;
+      }
+      .group-grid-5 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .panels-4, .match-grid, .steps-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .topbar-meta {
+        display: none;
+      }
+      .main-stage {
+        padding: 14px 12px 20px;
+      }
+      .page-card {
+        padding: 18px 16px;
+      }
+      .group-grid-5 {
+        grid-template-columns: 1fr;
+      }
+      .bottom-nav-inner {
+        padding: 8px 12px;
+      }
+      .btn {
+        padding: 8px 12px;
+        font-size: 0.875rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Bar -->
+    <header id="topbar" class="topbar is-hidden">
+      <div class="topbar-inner">
+        <span class="brand-title">Gaya di Sekitar Kita</span>
+        <div id="topbar-meta" class="topbar-meta">
+          <span>Materi <strong id="meta-materi">0/5</strong></span>
+          <span aria-hidden="true">·</span>
+          <span>Kuis <strong id="meta-kuis">0/3</strong></span>
+          <span aria-hidden="true">·</span>
+          <span>Skor <strong id="meta-skor">0</strong></span>
+        </div>
+        <div class="topbar-actions">
+          <button type="button" class="btn btn-outline btn-sm" id="top-menu-btn">☰ Menu</button>
+        </div>
+      </div>
+      <div class="progress-track" aria-hidden="true">
+        <div id="progress-fill" class="progress-fill"></div>
+      </div>
+    </header>
+
+    <!-- Main Dynamic Page Container -->
+    <main id="main-stage" class="main-stage" aria-live="polite"></main>
+
+    <!-- Bottom Navigation -->
+    <footer id="bottom-nav" class="bottom-nav is-hidden">
+      <div class="bottom-nav-inner">
+        <div class="bottom-nav-group">
+          <button type="button" class="btn btn-outline" id="nav-prev">◀ Kembali</button>
+          <button type="button" class="btn btn-secondary" id="nav-menu">☰ Menu</button>
+        </div>
+        <div class="bottom-nav-group">
+          <button type="button" class="btn btn-outline" id="nav-help">? Bantuan</button>
+          <button type="button" class="btn btn-primary" id="nav-next">Lanjut ▶</button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Modal Dialog (Bantuan & Konfirmasi Kuis) -->
+  <div id="modal-backdrop" class="modal-backdrop is-hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-dialog">
+      <h2 id="modal-title">Bantuan</h2>
+      <div id="modal-body" style="color: var(--text-secondary); line-height: 1.6;"></div>
+      <div id="modal-actions" class="modal-actions"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const PAGE_ORDER = [
+        "P01", "P02", "P03", "P04", "P05", "P06", "P07", "P08", "P09", "P10", "Q1", "Q2", "Q3", "P11"
+      ];
+
+      const MATERI_PAGES = ["P05", "P06", "P07", "P08", "P09"];
+
+      const state = {
+        currentPage: "P01",
+        visited: new Set(["P01"]),
+        p03ClickedSample: false,
+        p04Answered: false,
+        p04Input: "",
+        p05BoxPos: 0,
+        p05Classify: { door: null, rope: null, chair: null },
+        p05CobaJawab: null,
+        p06Played: { 1: false, 2: false, 3: false, 4: false },
+        p06CobaJawab: null,
+        p07Order: ["ubin", "karpet", "amplas"],
+        p07Launched: false,
+        p07BagLifted: false,
+        p07CobaJawab: null,
+        p08SpringStretch: 0,
+        p08Magnet: { x: 240, y: 62 },
+        p08Attached: { paku: false, klip: false },
+        p08Checks: { paku: false, klip: false, kayu: false, plastik: false },
+        p08CheckResult: null,
+        p09AppleDropped: false,
+        p09BallDropped: false,
+        p09CobaJawab: null,
+        p10Fill1: "",
+        p10Fill2: "",
+        p10Reflection: "",
+        p10Checked: null,
+        q1Selected: null,
+        q1Correct: false,
+        q1Attempts: 0,
+        q1Feedback: null,
+        q2PickedOption: null,
+        q2Matches: { 1: null, 2: null, 3: null, 4: null },
+        q2Locked: { 1: false, 2: false, 3: false, 4: false },
+        q2CorrectCount: 0,
+        q2Attempts: 0,
+        q2Completed: false,
+        q2Feedback: null,
+        q3PickedExample: null,
+        q3Placements: { 1: null, 2: null, 3: null, 4: null, 5: null },
+        q3Locked: { 1: false, 2: false, 3: false, 4: false, 5: false },
+        q3WrongGroups: [],
+        q3CorrectCount: 0,
+        q3Attempts: 0,
+        q3Completed: false,
+        q3Feedback: null
+      };
+
+      const mainStage = document.getElementById("main-stage");
+      const topbar = document.getElementById("topbar");
+      const bottomNav = document.getElementById("bottom-nav");
+      const progressFill = document.getElementById("progress-fill");
+      const metaMateri = document.getElementById("meta-materi");
+      const metaKuis = document.getElementById("meta-kuis");
+      const metaSkor = document.getElementById("meta-skor");
+
+      const navPrev = document.getElementById("nav-prev");
+      const navNext = document.getElementById("nav-next");
+      const navMenu = document.getElementById("nav-menu");
+      const navHelp = document.getElementById("nav-help");
+      const topMenuBtn = document.getElementById("top-menu-btn");
+
+      const modalBackdrop = document.getElementById("modal-backdrop");
+      const modalTitle = document.getElementById("modal-title");
+      const modalBody = document.getElementById("modal-body");
+      const modalActions = document.getElementById("modal-actions");
+
+      // Reusable mini vector icon helper for physics themes
+      function iconBookRead() {
+        return `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0284C7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="narration-icon"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>`;
+      }
+
+      function computeQuizScore() {
+        let total = 0;
+        if (state.q1Correct) total += 1;
+        if (state.q2Completed) total += 1;
+        if (state.q3Completed) total += 1;
+
+        let pts = 0;
+        if (state.q1Correct) pts += 30;
+        pts += Math.round((state.q2CorrectCount / 4) * 35);
+        pts += Math.round((state.q3CorrectCount / 5) * 35);
+        return { doneCount: total, points: pts };
+      }
+
+      function updateChrome() {
+        const page = state.currentPage;
+        const materiDone = MATERI_PAGES.filter(p => state.visited.has(p)).length;
+        const quizStats = computeQuizScore();
+
+        metaMateri.textContent = materiDone + "/5";
+        metaKuis.textContent = quizStats.doneCount + "/3";
+        metaSkor.textContent = quizStats.points;
+
+        const idx = PAGE_ORDER.indexOf(page);
+        const pct = Math.round((idx / (PAGE_ORDER.length - 1)) * 100);
+        progressFill.style.width = pct + "%";
+
+        if (page === "P01") {
+          topbar.classList.add("is-hidden");
+          bottomNav.classList.add("is-hidden");
+          return;
+        }
+
+        topbar.classList.remove("is-hidden");
+        if (page === "P02") {
+          bottomNav.classList.add("is-hidden");
+        } else {
+          bottomNav.classList.remove("is-hidden");
+        }
+
+        navPrev.style.display = "inline-flex";
+        navNext.style.display = "inline-flex";
+        navHelp.style.display = "inline-flex";
+
+        if (page === "P11") {
+          navPrev.style.display = "none";
+          navNext.textContent = "Beranda ⌂";
+          navHelp.style.display = "none";
+        } else if (page === "P10") {
+          navPrev.textContent = "◀ Kembali";
+          navNext.textContent = "Mulai Kuis ▶";
+        } else if (page === "Q1") {
+          navPrev.textContent = "◀ Rangkuman";
+          navNext.textContent = "Soal 2 ▶";
+        } else if (page === "Q2") {
+          navPrev.textContent = "◀ Soal 1";
+          navNext.textContent = "Soal 3 ▶";
+        } else if (page === "Q3") {
+          navPrev.textContent = "◀ Soal 2";
+          navNext.textContent = "Referensi ▶";
+        } else {
+          navPrev.textContent = "◀ Kembali";
+          navNext.textContent = "Lanjut ▶";
+        }
+      }
+
+      function navigateTo(pageId) {
+        state.currentPage = pageId;
+        state.visited.add(pageId);
+        closeModal();
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function tryOpenQuiz() {
+        const allMateriOpened = MATERI_PAGES.every(p => state.visited.has(p));
+        if (!allMateriOpened) {
+          openModal(
+            "Baca Materi Dulu?",
+            "<p>Baca materi dulu supaya mudah menjawab kuis. Mau ke Materi atau tetap ke Kuis?</p>",
+            [
+              {
+                label: "Ke Materi",
+                cls: "btn btn-primary",
+                onClick: () => {
+                  const firstUnread = MATERI_PAGES.find(p => !state.visited.has(p)) || "P05";
+                  navigateTo(firstUnread);
+                }
+              },
+              {
+                label: "Tetap ke Kuis",
+                cls: "btn btn-outline",
+                onClick: () => navigateTo("Q1")
+              }
+            ]
+          );
+        } else {
+          navigateTo("Q1");
+        }
+      }
+
+      function openModal(title, htmlBody, actions) {
+        modalTitle.textContent = title;
+        modalBody.innerHTML = htmlBody;
+        modalActions.innerHTML = "";
+        actions.forEach(act => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = act.cls || "btn btn-primary";
+          b.textContent = act.label;
+          b.addEventListener("click", act.onClick);
+          modalActions.appendChild(b);
+        });
+        modalBackdrop.classList.remove("is-hidden");
+      }
+
+      function closeModal() {
+        modalBackdrop.classList.add("is-hidden");
+      }
+
+      modalBackdrop.addEventListener("click", (e) => {
+        if (e.target === modalBackdrop) closeModal();
+      });
+
+      function showContextualHelp() {
+        const p = state.currentPage;
+        const helpMap = {
+          P03: {
+            title: "Bantuan Halaman Panduan",
+            body: "<p>Klik tombol <strong>Coba tekan aku</strong> hingga berubah hijau. Setelah itu, gunakan tombol <strong>Lanjut ▶</strong> di bagian bawah untuk melanjutkan.</p>"
+          },
+          P04: {
+            title: "Bantuan Halaman Tujuan Belajar",
+            body: "<p>Klik gambar pintu atau tas untuk melihat gerakannya, lalu jawab pertanyaan pemantik dengan kata-katamu sendiri atau tekan tombol Jawab Pemantik.</p>"
+          },
+          P05: {
+            title: "Contoh Tambahan: Dorongan & Tarikan",
+            body: "<p><strong>Dorongan</strong> membuat benda menjauh dari kita, misalnya: mendorong ayunan, menekan tombol bel, atau menendang bola.<br><br><strong>Tarikan</strong> membuat benda mendekat ke arah kita, misalnya: menarik gerobak, menimba air sumur, atau menarik ritsleting tas.</p>"
+          },
+          P06: {
+            title: "Ingat Kembali Materi 1 (P05)",
+            body: "<p>Gaya adalah <strong>dorongan atau tarikan</strong> yang diberikan pada benda. Gaya tersebut dapat membuat benda diam bergerak, berhenti, berubah arah, atau berubah bentuk.</p>",
+            goPage: "P05",
+            goLabel: "Buka P05 · Materi 1"
+          },
+          P07: {
+            title: "Ingat Kembali Materi 2 (P06)",
+            body: "<p>Gaya dapat memberi 4 pengaruh: (1) benda diam menjadi bergerak, (2) benda bergerak menjadi diam, (3) arah gerak berubah, (4) bentuk benda berubah. Gaya gesek memperlambat gerak benda.</p>",
+            goPage: "P06",
+            goLabel: "Buka P06 · Materi 2"
+          },
+          P08: {
+            title: "Ingat Kembali Materi 3 (P07)",
+            body: "<p><strong>Gaya otot</strong> berasal dari otot tubuh kita. <strong>Gaya gesek</strong> muncul saat dua permukaan bersentuhan. Makin kasar permukaan, makin besar gaya geseknya.</p>",
+            goPage: "P07",
+            goLabel: "Buka P07 · Materi 3"
+          },
+          P09: {
+            title: "Ingat Kembali Materi 4 (P08)",
+            body: "<p><strong>Gaya pegas</strong> mengembalikan benda lentur ke bentuk semula. <strong>Gaya magnet</strong> menarik benda dari besi atau baja bahkan tanpa bersentuhan.</p>",
+            goPage: "P08",
+            goLabel: "Buka P08 · Materi 4"
+          },
+          P10: {
+            title: "Bantuan Rangkuman",
+            body: "<p>Lengkapi kalimat rangkuman dengan kata <strong>dorongan</strong> dan <strong>tarikan</strong>, lalu tuliskan satu contoh gaya yang kamu lakukan di rumah.</p>"
+          },
+          Q1: {
+            title: "Petunjuk Soal 1",
+            body: "<p>Perhatikan apakah laci bergerak menjauhi atau mendekati Rina saat ditarik.</p>"
+          },
+          Q2: {
+            title: "Petunjuk Soal 2",
+            body: "<p>Kamu bisa <strong>menyeret (drag)</strong> kartu pilihan pengaruh ke kotak kejadian, atau <strong>klik kartu pilihan lalu klik kotak kejadian</strong>.</p>"
+          },
+          Q3: {
+            title: "Petunjuk Soal 3",
+            body: "<p>Seret setiap contoh kejadian ke kelompok macam gaya yang sesuai, atau klik contoh lalu klik kotak kelompok gaya.</p>"
+          }
+        };
+
+        const info = helpMap[p] || {
+          title: "Bantuan Navigasi",
+          body: "<p>Gunakan tombol Kembali, Lanjut, dan Menu di bawah layar untuk berpindah halaman.</p>"
+        };
+
+        const actions = [];
+        if (info.goPage) {
+          actions.push({
+            label: info.goLabel,
+            cls: "btn btn-outline",
+            onClick: () => navigateTo(info.goPage)
+          });
+        }
+        actions.push({ label: "Tutup", cls: "btn btn-primary", onClick: closeModal });
+        openModal(info.title, info.body, actions);
+      }
+
+      topMenuBtn.addEventListener("click", () => navigateTo("P02"));
+      navMenu.addEventListener("click", () => navigateTo("P02"));
+      navHelp.addEventListener("click", showContextualHelp);
+
+      navPrev.addEventListener("click", () => {
+        const idx = PAGE_ORDER.indexOf(state.currentPage);
+        if (idx > 0) navigateTo(PAGE_ORDER[idx - 1]);
+      });
+
+      navNext.addEventListener("click", () => {
+        if (state.currentPage === "P11") {
+          navigateTo("P01");
+          return;
+        }
+        if (state.currentPage === "P10") {
+          tryOpenQuiz();
+          return;
+        }
+        const idx = PAGE_ORDER.indexOf(state.currentPage);
+        if (idx >= 0 && idx < PAGE_ORDER.length - 1) {
+          navigateTo(PAGE_ORDER[idx + 1]);
+        }
+      });
+
+      function render() {
+        updateChrome();
+        mainStage.innerHTML = "";
+        const p = state.currentPage;
+
+        if (p === "P01") renderP01();
+        else if (p === "P02") renderP02();
+        else if (p === "P03") renderP03();
+        else if (p === "P04") renderP04();
+        else if (p === "P05") renderP05();
+        else if (p === "P06") renderP06();
+        else if (p === "P07") renderP07();
+        else if (p === "P08") renderP08();
+        else if (p === "P09") renderP09();
+        else if (p === "P10") renderP10();
+        else if (p === "Q1") renderQ1();
+        else if (p === "Q2") renderQ2();
+        else if (p === "Q3") renderQ3();
+        else if (p === "P11") renderP11();
+      }
+
+      /* ---------------- P01 COVER ---------------- */
+      function renderP01() {
+        const card = document.createElement("section");
+        card.className = "page-card";
+        card.innerHTML = `
+          <div id="p01-cover-area" class="cover-wrap">
+            <div>
+              <div class="cover-subtitle">IPAS Kelas IV (Fase B) – Media Belajar Interaktif</div>
+              <h1 class="cover-title" style="margin-top: 8px;">Gaya di Sekitar Kita</h1>
+              <p class="cover-author">Habibah Maulidiyah Wardah, S.Pd – SDN Candibinangun II</p>
+            </div>
+
+            <div class="cover-svg-box">
+              <svg viewBox="0 0 700 265" class="interactive-svg" role="img" aria-label="Anak mendorong kotak dan menarik gerobak mainan; panah menunjukkan arah dorongan dan tarikan.">
+                <defs>
+                  <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#E0F2FE"/>
+                    <stop offset="100%" stop-color="#F8FAFC"/>
+                  </linearGradient>
+                  <linearGradient id="crateGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#FBBF24"/>
+                    <stop offset="100%" stop-color="#D97706"/>
+                  </linearGradient>
+                </defs>
+
+                <!-- Bright outdoor sky & classroom floor -->
+                <rect x="4" y="4" width="692" height="202" rx="14" fill="url(#skyGrad)"/>
+                <!-- Soft Clouds -->
+                <g fill="#FFFFFF" opacity="0.9">
+                  <ellipse cx="110" cy="46" rx="34" ry="14"/>
+                  <ellipse cx="132" cy="40" rx="22" ry="12"/>
+                  <ellipse cx="565" cy="48" rx="38" ry="14"/>
+                  <ellipse cx="540" cy="42" rx="24" ry="12"/>
+                </g>
+                <!-- Subtle physics sparkle accents (magnet, apple, spring silhouettes in sky corner) -->
+                <g opacity="0.22" stroke="#0284C7" stroke-width="2" fill="none">
+                  <path d="M335 34 C335 20, 355 20, 355 34 L355 48 L349 48 L349 34 C349 27, 341 27, 341 34 L341 48 L335 48 Z"/>
+                </g>
+
+                <!-- Ground & Grass Strip -->
+                <rect x="4" y="200" width="692" height="60" rx="12" fill="#E2E8F0"/>
+                <rect x="4" y="196" width="692" height="12" fill="#4ADE80"/>
+                <line x1="4" y1="208" x2="696" y2="208" stroke="#16A34A" stroke-width="2"/>
+
+                <!-- LEFT SCENE: Girl Pushing Crate -->
+                <g transform="translate(40, 46)">
+                  <!-- Motion dust -->
+                  <circle cx="138" cy="148" r="5" fill="#CBD5E1"/>
+                  <circle cx="126" cy="144" r="3.5" fill="#CBD5E1"/>
+                  <!-- Girl leaning forward -->
+                  <circle cx="62" cy="42" r="19" fill="#FDBA74" stroke="#0F172A" stroke-width="2.2"/>
+                  <path d="M44 38 C46 20, 78 18, 82 40" fill="#334155"/>
+                  <circle cx="42" cy="36" r="8" fill="#334155"/>
+                  <circle cx="70" cy="41" r="2.3" fill="#0F172A"/>
+                  <path d="M64 49 Q70 52 74 48" fill="none" stroke="#0F172A" stroke-width="2" stroke-linecap="round"/>
+                  <!-- Shirt & Skirt -->
+                  <path d="M48 63 L76 63 L84 106 L44 106 Z" fill="#0284C7" stroke="#0F172A" stroke-width="2.2"/>
+                  <path d="M44 106 L84 106 L90 124 L40 124 Z" fill="#1E293B" stroke="#0F172A" stroke-width="2"/>
+                  <!-- Legs pushing -->
+                  <path d="M52 124 L36 156 M76 124 L92 156" stroke="#FDBA74" stroke-width="9" stroke-linecap="round"/>
+                  <ellipse cx="34" cy="158" rx="9" ry="5" fill="#DC2626"/>
+                  <ellipse cx="94" cy="158" rx="9" ry="5" fill="#DC2626"/>
+                  <!-- Arms pushing -->
+                  <path d="M72 74 L124 88" stroke="#FDBA74" stroke-width="9" stroke-linecap="round"/>
+                  <circle cx="124" cy="88" r="6" fill="#FDBA74" stroke="#0F172A" stroke-width="1.5"/>
+
+                  <!-- Wooden Crate -->
+                  <rect x="128" y="68" width="88" height="88" rx="8" fill="url(#crateGrad)" stroke="#78350F" stroke-width="2.5"/>
+                  <rect x="138" y="78" width="68" height="68" rx="4" fill="none" stroke="#B45309" stroke-width="2"/>
+                  <line x1="138" y1="78" x2="206" y2="146" stroke="#B45309" stroke-width="2"/>
+                  <line x1="206" y1="78" x2="138" y2="146" stroke="#B45309" stroke-width="2"/>
+
+                  <!-- Force Arrow: DORONG -->
+                  <g transform="translate(132, 20)">
+                    <rect x="16" y="-8" width="64" height="20" rx="6" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.5"/>
+                    <text x="48" y="6" text-anchor="middle" font-size="13" font-weight="800" fill="#DC2626">dorong</text>
+                    <line x1="6" y1="22" x2="86" y2="22" stroke="#DC2626" stroke-width="5.5" stroke-linecap="round"/>
+                    <polygon points="84,12 104,22 84,32" fill="#DC2626"/>
+                  </g>
+                </g>
+
+                <!-- Center subtle vertical guide -->
+                <line x1="350" y1="54" x2="350" y2="188" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="6 6"/>
+
+                <!-- RIGHT SCENE: Boy Pulling Toy Wagon -->
+                <g transform="translate(384, 46)">
+                  <!-- Boy facing left, leaning back -->
+                  <circle cx="68" cy="42" r="19" fill="#FDBA74" stroke="#0F172A" stroke-width="2.2"/>
+                  <path d="M50 38 C50 20, 82 20, 86 38" fill="#1E293B"/>
+                  <circle cx="60" cy="41" r="2.3" fill="#0F172A"/>
+                  <path d="M56 49 Q62 52 66 48" fill="none" stroke="#0F172A" stroke-width="2" stroke-linecap="round"/>
+                  <!-- Shirt & Shorts -->
+                  <path d="M54 63 L82 63 L86 112 L50 112 Z" fill="#059669" stroke="#0F172A" stroke-width="2.2"/>
+                  <path d="M52 112 L84 112 L86 130 L50 130 Z" fill="#334155" stroke="#0F172A" stroke-width="2"/>
+                  <!-- Legs walking left -->
+                  <path d="M58 130 L44 156 M78 130 L92 156" stroke="#FDBA74" stroke-width="9" stroke-linecap="round"/>
+                  <ellipse cx="42" cy="158" rx="9" ry="5" fill="#0284C7"/>
+                  <ellipse cx="94" cy="158" rx="9" ry="5" fill="#0284C7"/>
+                  <!-- Arm reaching back -->
+                  <path d="M80 78 L112 104" stroke="#FDBA74" stroke-width="9" stroke-linecap="round"/>
+                  <!-- Rope -->
+                  <line x1="112" y1="104" x2="156" y2="114" stroke="#475569" stroke-width="3.5" stroke-linecap="round"/>
+                  <!-- Toy Wagon with Books -->
+                  <rect x="174" y="72" width="46" height="16" rx="3" fill="#38BDF8" stroke="#0369A1" stroke-width="1.8"/>
+                  <rect x="180" y="60" width="38" height="12" rx="3" fill="#FACC15" stroke="#A16207" stroke-width="1.8"/>
+                  <rect x="156" y="88" width="96" height="48" rx="10" fill="#EF4444" stroke="#7F1D1D" stroke-width="2.5"/>
+                  <rect x="166" y="96" width="76" height="14" rx="4" fill="#FCA5A5" opacity="0.5"/>
+                  <circle cx="176" cy="144" r="13" fill="#334155" stroke="#0F172A" stroke-width="2.5"/>
+                  <circle cx="176" cy="144" r="5" fill="#CBD5E1"/>
+                  <circle cx="232" cy="144" r="13" fill="#334155" stroke="#0F172A" stroke-width="2.5"/>
+                  <circle cx="232" cy="144" r="5" fill="#CBD5E1"/>
+
+                  <!-- Force Arrow: TARIK -->
+                  <g transform="translate(114, 20)">
+                    <rect x="20" y="-8" width="58" height="20" rx="6" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.5"/>
+                    <text x="49" y="6" text-anchor="middle" font-size="13" font-weight="800" fill="#0284C7">tarik</text>
+                    <line x1="94" y1="22" x2="18" y2="22" stroke="#0284C7" stroke-width="5.5" stroke-linecap="round"/>
+                    <polygon points="20,12 0,22 20,32" fill="#0284C7"/>
+                  </g>
+                </g>
+              </svg>
+              <p class="alt-caption" style="margin-top: 8px;">Anak mendorong kotak dan menarik gerobak mainan; panah menunjukkan arah dorongan dan tarikan.</p>
+            </div>
+
+            <div>
+              <button type="button" id="p01-start-btn" class="btn btn-primary btn-lg">MULAI</button>
+            </div>
+            <div id="p01-hint" class="feedback-box feedback-info is-hidden" style="max-width: 380px;">
+              <span class="feedback-icon">ℹ</span>
+              <span>Tekan tombol MULAI untuk memulai</span>
+            </div>
+          </div>
+        `;
+        mainStage.appendChild(card);
+
+        const startBtn = document.getElementById("p01-start-btn");
+        const coverArea = document.getElementById("p01-cover-area");
+        const hint = document.getElementById("p01-hint");
+
+        startBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          navigateTo("P02");
+        });
+
+        coverArea.addEventListener("click", () => {
+          hint.classList.remove("is-hidden");
+        });
+      }
+
+      /* ---------------- P02 MENU ---------------- */
+      function renderP02() {
+        const materiDone = MATERI_PAGES.filter(p => state.visited.has(p)).length;
+        const quizStats = computeQuizScore();
+
+        const cards = [
+          {
+            num: 1,
+            title: "Panduan",
+            desc: "Cara belajar dan arti tombol navigasi.",
+            page: "P03",
+            done: state.visited.has("P03"),
+            icon: `<svg width="36" height="36" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="16" fill="#E0F2FE" stroke="#0284C7" stroke-width="2.2"/><path d="M16 15a4 4 0 0 1 8 1c0 2.5-4 3.5-4 5.5" stroke="#0284C7" stroke-width="2.5" stroke-linecap="round"/><circle cx="20" cy="27.5" r="1.6" fill="#0284C7"/></svg>`
+          },
+          {
+            num: 2,
+            title: "Tujuan Belajar",
+            desc: "Pemantik dan 3 tujuan pembelajaran hari ini.",
+            page: "P04",
+            done: state.visited.has("P04"),
+            icon: `<svg width="36" height="36" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="15" fill="#FEF2F2" stroke="#DC2626" stroke-width="2.2"/><circle cx="20" cy="20" r="9" fill="#FFFFFF" stroke="#DC2626" stroke-width="2"/><circle cx="20" cy="20" r="4" fill="#DC2626"/><path d="M27 13 L35 5 M30 5 L35 5 L35 10" stroke="#0F172A" stroke-width="2" stroke-linecap="round"/></svg>`
+          },
+          {
+            num: 3,
+            title: "Materi",
+            desc: `Gaya, Pengaruh Gaya, Gaya Otot & Gesek, Gaya Pegas & Magnet, Gaya Gravitasi (${materiDone}/5 dibuka).`,
+            page: "P05",
+            done: materiDone === 5,
+            icon: `<svg width="36" height="36" viewBox="0 0 40 40" fill="none"><rect x="6" y="8" width="28" height="24" rx="4" fill="#E0F2FE" stroke="#0284C7" stroke-width="2.2"/><path d="M12 20 L26 20 M22 15 L27 20 L22 25" stroke="#DC2626" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+          },
+          {
+            num: 4,
+            title: "Rangkuman",
+            desc: "Peta konsep ringkasan materi dan refleksi diri.",
+            page: "P10",
+            done: state.visited.has("P10"),
+            icon: `<svg width="36" height="36" viewBox="0 0 40 40" fill="none"><rect x="14" y="6" width="12" height="8" rx="3" fill="#0284C7"/><rect x="5" y="26" width="12" height="8" rx="3" fill="#F59E0B"/><rect x="23" y="26" width="12" height="8" rx="3" fill="#059669"/><path d="M20 14 L20 20 M11 26 L11 20 L29 20 L29 26" stroke="#64748B" stroke-width="2"/></svg>`
+          },
+          {
+            num: 5,
+            title: "Kuis",
+            desc: `3 soal interaktif: Pilihan Ganda, Menjodohkan, Pengelompokan (${quizStats.doneCount}/3 selesai).`,
+            page: "QUIZ",
+            done: quizStats.doneCount === 3,
+            icon: `<svg width="36" height="36" viewBox="0 0 40 40" fill="none"><rect x="7" y="7" width="26" height="26" rx="6" fill="#ECFDF5" stroke="#059669" stroke-width="2.2"/><path d="M14 20 L18 24 L27 14" stroke="#059669" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+          },
+          {
+            num: 6,
+            title: "Referensi",
+            desc: "Daftar sumber materi dan aset pembelajaran.",
+            page: "P11",
+            done: state.visited.has("P11"),
+            icon: `<svg width="36" height="36" viewBox="0 0 40 40" fill="none"><path d="M10 6 H24 L30 12 V34 H10 Z" fill="#F1F5F9" stroke="#334155" stroke-width="2.2" stroke-linejoin="round"/><path d="M24 6 V12 H30" stroke="#334155" stroke-width="2.2"/><line x1="15" y1="20" x2="25" y2="20" stroke="#64748B" stroke-width="2"/><line x1="15" y1="26" x2="25" y2="26" stroke="#64748B" stroke-width="2"/></svg>`
+          }
+        ];
+
+        const card = document.createElement("section");
+        card.className = "page-card";
+        card.innerHTML = `
+          <div class="page-header">
+            <div>
+              <div class="page-kicker">P02 · Navigasi Utama</div>
+              <h1>Menu Belajar – pilih bagian yang ingin kamu buka</h1>
+            </div>
+            <button type="button" id="p02-home-btn" class="btn btn-outline btn-sm">⌂ Beranda</button>
+          </div>
+
+          <div class="menu-grid" id="p02-grid"></div>
+
+          <div class="info-block" style="flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between;">
+            <span style="font-size: 0.92rem; color: var(--text-secondary);">
+              Urutan belajar disarankan: <strong>1 Panduan → 2 Tujuan → 3 Materi (P05–P09) → 4 Rangkuman → 5 Kuis → 6 Referensi</strong>.
+            </span>
+            <span style="font-size: 0.92rem; font-variant-numeric: tabular-nums; color: var(--text-primary);">
+              Progres Materi: <strong>${materiDone}/5</strong> · Skor Kuis: <strong>${quizStats.points}/100</strong>
+            </span>
+          </div>
+        `;
+        mainStage.appendChild(card);
+
+        document.getElementById("p02-home-btn").addEventListener("click", () => navigateTo("P01"));
+
+        const grid = document.getElementById("p02-grid");
+        cards.forEach(c => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "menu-card";
+          btn.innerHTML = `
+            <div class="menu-card-top">
+              <span class="menu-num">Kartu ${c.num}</span>
+              ${c.done ? '<span class="menu-check">✓ Sudah dibuka</span>' : '<span style="font-size:0.82rem;color:var(--text-muted);">Belum selesai</span>'}
+            </div>
+            <div style="display:flex;align-items:center;gap:14px;">
+              <div class="menu-art-box">${c.icon}</div>
+              <span class="menu-card-title">${c.title}</span>
+            </div>
+            <p class="menu-card-desc">${c.desc}</p>
+          `;
+          btn.addEventListener("click", () => {
+            if (c.page === "QUIZ") tryOpenQuiz();
+            else navigateTo(c.page);
+          });
+          grid.appendChild(btn);
+        });
+      }
+
+      /* ---------------- P03 PANDUAN ---------------- */
+      function renderP03() {
+        const card = document.createElement("section");
+        card.className = "page-card";
+        card.innerHTML = `
+          <div class="page-header">
+            <div>
+              <div class="page-kicker">P03 · Panduan Penggunaan</div>
+              <h1>Cara Belajar</h1>
+            </div>
+            <span style="font-size: 0.95rem; color: var(--text-muted); font-weight: 700;">Waktu belajar: sekitar 20–25 menit</span>
+          </div>
+
+          <div class="steps-grid">
+            <div class="step-item">
+              <span class="step-badge">1</span>
+              <svg width="40" height="40" viewBox="0 0 40 40" fill="none" style="flex-shrink:0;"><rect x="6" y="8" width="28" height="24" rx="4" fill="#E0F2FE" stroke="#0284C7" stroke-width="2"/><line x1="12" y1="16" x2="28" y2="16" stroke="#0284C7" stroke-width="2"/><line x1="12" y1="22" x2="24" y2="22" stroke="#0284C7" stroke-width="2"/></svg>
+              <div>
+                <h3>Baca teks dan lihat gambar</h3>
+                <p>Pahami penjelasan konsep dan amati ilustrasi pada setiap halaman.</p>
+              </div>
+            </div>
+            <div class="step-item">
+              <span class="step-badge">2</span>
+              <svg width="40" height="40" viewBox="0 0 40 40" fill="none" style="flex-shrink:0;"><rect x="8" y="12" width="24" height="16" rx="8" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/><path d="M16 20 L24 20 M21 17 L24 20 L21 23" stroke="#D97706" stroke-width="2" stroke-linecap="round"/></svg>
+              <div>
+                <h3>Coba tombol atau geser benda pada layar</h3>
+                <p>Lakukan simulasi dorong, tarik, luncurkan kotak, pegas, dan magnet.</p>
+              </div>
+            </div>
+            <div class="step-item">
+              <span class="step-badge">3</span>
+              <svg width="40" height="40" viewBox="0 0 40 40" fill="none" style="flex-shrink:0;"><path d="M8 10 H32 V26 H18 L10 32 V26 H8 Z" fill="#ECFDF5" stroke="#059669" stroke-width="2" stroke-linejoin="round"/><circle cx="16" cy="18" r="1.5" fill="#059669"/><circle cx="20" cy="18" r="1.5" fill="#059669"/><circle cx="24" cy="18" r="1.5" fill="#059669"/></svg>
+              <div>
+                <h3>Jawab pertanyaan "Coba Jawab"</h3>
+                <p>Jawab dengan lisan, tulisan, model kertas, atau pilih jawaban di layar.</p>
+              </div>
+            </div>
+            <div class="step-item">
+              <span class="step-badge">4</span>
+              <svg width="40" height="40" viewBox="0 0 40 40" fill="none" style="flex-shrink:0;"><rect x="6" y="12" width="12" height="16" rx="4" fill="#F1F5F9" stroke="#475569" stroke-width="2"/><rect x="22" y="12" width="12" height="16" rx="4" fill="#0284C7"/><path d="M14 20 L10 20 M26 20 L30 20" stroke="#0F172A" stroke-width="2" stroke-linecap="round"/></svg>
+              <div>
+                <h3>Gunakan tombol di bawah untuk berpindah</h3>
+                <p>Navigasi Kembali, Lanjut, Menu, dan Bantuan tersedia di bagian bawah.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="button-legend">
+            <strong>Arti Tombol:</strong>
+            <span>◀ <strong>Kembali</strong> (halaman sebelumnya)</span>
+            <span aria-hidden="true">·</span>
+            <span>▶ <strong>Lanjut</strong> (halaman berikutnya)</span>
+            <span aria-hidden="true">·</span>
+            <span>☰ <strong>Menu</strong> (Menu Belajar)</span>
+            <span aria-hidden="true">·</span>
+            <span>? <strong>Bantuan</strong> (petunjuk tambahan)</span>
+          </div>
+
+          <div id="p03-practice-box" class="stage-box" style="align-items: flex-start; cursor: pointer;">
+            <h3>Latihan Memakai Tombol</h3>
+            <p>Coba tekan tombol di bawah ini sebelum mulai belajar materi:</p>
+            <button type="button" id="p03-sample-btn" class="btn ${state.p03ClickedSample ? "btn-success" : "btn-primary"} btn-lg">
+              ${state.p03ClickedSample ? "✓ Bagus! Kamu sudah bisa memakai tombol." : "Coba tekan aku"}
+            </button>
+            <div id="p03-feedback" class="feedback-box ${state.p03ClickedSample ? "feedback-success" : "feedback-warn is-hidden"}">
+              <span class="feedback-icon">${state.p03ClickedSample ? "✓" : "!"}</span>
+              <span id="p03-feedback-text">${state.p03ClickedSample ? "Bagus! Kamu sudah bisa memakai tombol." : "Tekan tombol yang bertuliskan Coba tekan aku"}</span>
+            </div>
+          </div>
+        `;
+        mainStage.appendChild(card);
+
+        const practiceBox = document.getElementById("p03-practice-box");
+        const sampleBtn = document.getElementById("p03-sample-btn");
+        const fb = document.getElementById("p03-feedback");
+        const fbText = document.getElementById("p03-feedback-text");
+
+        sampleBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          state.p03ClickedSample = true;
+          sampleBtn.className = "btn btn-success btn-lg";
+          sampleBtn.textContent = "✓ Bagus! Kamu sudah bisa memakai tombol.";
+          fb.className = "feedback-box feedback-success";
+          fb.querySelector(".feedback-icon").textContent = "✓";
+          fbText.textContent = "Bagus! Kamu sudah bisa memakai tombol.";
+        });
+
+        practiceBox.addEventListener("click", () => {
+          if (!state.p03ClickedSample) {
+            fb.className = "feedback-box feedback-warn";
+            fb.querySelector(".feedback-icon").textContent = "!";
+            fbText.textContent = "Tekan tombol yang bertuliskan Coba tekan aku";
+          }
+        });
+      }
+
+      /* ---------------- P04 CP & TUJUAN ---------------- */
+      function renderP04() {
+        const card = document.createElement("section");
+        card.className = "page-card";
+        card.innerHTML = `
+          <div class="page-header">
+            <div>
+              <div class="page-kicker">P04 · CP dan Tujuan Pembelajaran</div>
+              <h1>Yuk, Kenali Gaya di Sekitar Kita</h1>
+            </div>
+          </div>
+
+          <div class="info-block" style="background: linear-gradient(135deg, #E0F2FE 0%, #F8FAFC 100%); border-color: #BAE6FD;">
+            <h3>Pertanyaan Pemantik</h3>
+            <p class="lead-text">"Pernahkah kamu mendorong pintu atau menarik tasmu? Apa yang terjadi pada pintu dan tas itu?"</p>
+
+            <div class="two-col-equal" style="margin-top: 8px;">
+              <div class="stage-box" style="background:#FFFFFF; align-items:center;">
+                <svg id="p04-door-svg" viewBox="0 0 280 154" class="interactive-svg" role="img" aria-label="Pintu didorong sehingga terbuka" style="max-width:270px; cursor:pointer;">
+                  <!-- Wall & Frame -->
+                  <rect x="12" y="10" width="256" height="132" rx="8" fill="#F8FAFC"/>
+                  <rect x="24" y="128" width="232" height="10" fill="#E2E8F0" rx="4"/>
+                  <rect x="30" y="18" width="12" height="112" fill="#64748B" rx="2"/>
+                  <!-- Doorway interior -->
+                  <rect x="42" y="18" width="88" height="110" fill="#CBD5E1"/>
+                  <!-- Animated Door Leaf -->
+                  <g id="p04-door-leaf" style="transition: transform 380ms cubic-bezier(0.16,1,0.3,1); transform-origin: 42px 73px;">
+                    <rect x="42" y="18" width="88" height="110" fill="#D97706" stroke="#78350F" stroke-width="2.2"/>
+                    <rect x="54" y="30" width="64" height="34" rx="4" fill="#BAE6FD" stroke="#78350F" stroke-width="1.8"/>
+                    <rect x="54" y="76" width="64" height="38" rx="4" fill="#B45309"/>
+                    <circle cx="116" cy="72" r="5.5" fill="#FDE68A" stroke="#78350F" stroke-width="1.5"/>
+                  </g>
+                  <!-- Push Arrow -->
+                  <line x1="146" y1="74" x2="232" y2="74" stroke="#DC2626" stroke-width="5" stroke-linecap="round"/>
+                  <polygon points="230,65 248,74 230,83" fill="#DC2626"/>
+                  <text x="192" y="58" text-anchor="middle" font-size="14" font-weight="800" fill="#DC2626">dorong</text>
+                </svg>
+                <button type="button" id="p04-door-btn" class="btn btn-outline btn-sm">Coba Dorong Pintu</button>
+                <p class="alt-caption">Pintu didorong sehingga terbuka.</p>
+              </div>
+
+              <div class="stage-box" style="background:#FFFFFF; align-items:center;">
+                <svg id="p04-bag-svg" viewBox="0 0 280 154" class="interactive-svg" role="img" aria-label="Tas ditarik sehingga berpindah" style="max-width:270px; cursor:pointer;">
+                  <rect x="12" y="10" width="256" height="132" rx="8" fill="#F8FAFC"/>
+                  <rect x="20" y="128" width="240" height="10" fill="#E2E8F0" rx="4"/>
+                  <!-- Rolling School Backpack -->
+                  <g id="p04-bag-group" style="transition: transform 380ms cubic-bezier(0.16,1,0.3,1);">
+                    <path d="M168 50 L168 24 L196 24 L196 50" fill="none" stroke="#334155" stroke-width="5" stroke-linecap="round"/>
+                    <rect x="148" y="48" width="68" height="72" rx="12" fill="#0284C7" stroke="#0F172A" stroke-width="2.2"/>
+                    <rect x="158" y="72" width="48" height="32" rx="6" fill="#38BDF8" stroke="#0369A1" stroke-width="1.5"/>
+                    <line x1="168" y1="84" x2="196" y2="84" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+                    <circle cx="162" cy="124" r="7.5" fill="#334155" stroke="#0F172A" stroke-width="2"/>
+                    <circle cx="202" cy="124" r="7.5" fill="#334155" stroke="#0F172A" stroke-width="2"/>
+                  </g>
+                  <!-- Pull Arrow -->
+                  <line x1="126" y1="82" x2="40" y2="82" stroke="#0284C7" stroke-width="5" stroke-linecap="round"/>
+                  <polygon points="42,73 24,82 42,91" fill="#0284C7"/>
+                  <text x="82" y="66" text-anchor="middle" font-size="14" font-weight="800" fill="#0284C7">tarik</text>
+                </svg>
+                <button type="button" id="p04-bag-btn" class="btn btn-outline btn-sm">Coba Tarik Tas</button>
+                <p class="alt-caption">Tas ditarik sehingga berpindah.</p>
+              </div>
+            </div>
+
+            <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-top: 8px;">
+              <input id="p04-input" type="text" class="text-input" style="flex:1; min-width:220px;" placeholder="Tulis jawabanmu (misal: pintu terbuka, tas berpindah)..." value="${escapeAttr(state.p04Input)}"/>
+              <button type="button" id="p04-submit" class="btn btn-primary">Jawab Pemantik</button>
+            </div>
+            <div id="p04-feedback" class="feedback-box ${state.p04Answered ? "feedback-success" : "is-hidden"}">
+              <span class="feedback-icon">✓</span>
+              <span>Benar, pintu dan tas bergerak karena kamu memberi gaya. Yuk, kita pelajari lebih jauh.</span>
+            </div>
+          </div>
+
+          <div>
+            <h2 style="margin-bottom: 12px;">Hari ini aku akan belajar:</h2>
+            <div class="goals-grid">
+              <div class="goal-card">
+                <div style="display:flex; align-items:center; justify-content:space-between;">
+                  <span class="step-badge">1</span>
+                  <svg width="36" height="36" viewBox="0 0 36 36" fill="none"><path d="M6 18 H28 M23 13 L29 18 L23 23" stroke="#DC2626" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+                <h3>Pengertian Gaya</h3>
+                <p>Menjelaskan bahwa gaya adalah dorongan atau tarikan.</p>
+              </div>
+              <div class="goal-card">
+                <div style="display:flex; align-items:center; justify-content:space-between;">
+                  <span class="step-badge">2</span>
+                  <svg width="36" height="36" viewBox="0 0 36 36" fill="none"><circle cx="14" cy="18" r="7" fill="#FACC15" stroke="#0F172A" stroke-width="2"/><path d="M23 12 Q30 18 23 24" stroke="#0284C7" stroke-width="2.5" stroke-linecap="round"/></svg>
+                </div>
+                <h3>4 Pengaruh Gaya</h3>
+                <p>Menyebutkan 4 pengaruh gaya pada benda (gerak, diam, arah, bentuk).</p>
+              </div>
+              <div class="goal-card">
+                <div style="display:flex; align-items:center; justify-content:space-between;">
+                  <span class="step-badge">3</span>
+                  <svg width="36" height="36" viewBox="0 0 36 36" fill="none"><path d="M10 12 V20 C10 25, 26 25, 26 20 V12" stroke="#DC2626" stroke-width="3.5" stroke-linecap="round"/><rect x="8" y="10" width="4" height="5" fill="#0284C7"/><rect x="24" y="10" width="4" height="5" fill="#0284C7"/></svg>
+                </div>
+                <h3>Macam-Macam Gaya</h3>
+                <p>Mengelompokkan gaya otot, gesek, pegas, magnet, dan gravitasi.</p>
+              </div>
+            </div>
+          </div>
+        `;
+        mainStage.appendChild(card);
+
+        let doorOpen = false;
+        const doorLeaf = document.getElementById("p04-door-leaf");
+        const toggleDoor = () => {
+          doorOpen = !doorOpen;
+          doorLeaf.style.transform = doorOpen ? "scaleX(0.38)" : "scaleX(1)";
+        };
+        document.getElementById("p04-door-btn").addEventListener("click", toggleDoor);
+        document.getElementById("p04-door-svg").addEventListener("click", toggleDoor);
+
+        let bagPulled = false;
+        const bagGroup = document.getElementById("p04-bag-group");
+        const toggleBag = () => {
+          bagPulled = !bagPulled;
+          bagGroup.style.transform = bagPulled ? "translateX(-84px)" : "translateX(0px)";
+        };
+        document.getElementById("p04-bag-btn").addEventListener("click", toggleBag);
+        document.getElementById("p04-bag-svg").addEventListener("click", toggleBag);
+
+        const inp = document.getElementById("p04-input");
+        inp.addEventListener("input", () => { state.p04Input = inp.value; });
+        document.getElementById("p04-submit").addEventListener("click", () => {
+          state.p04Answered = true;
+          document.getElementById("p04-feedback").classList.remove("is-hidden");
+        });
+      }
+
+      /* ---------------- P05 MATERI 1 ---------------- */
+      function renderP05() {
+        const card = document.createElement("section");
+        card.className = "page-card";
+
+        const classifyItems = [
+          {
+            key: "door",
+            label: "Membuka pintu dorong",
+            answer: "Dorongan",
+            thumb: `<svg width="36" height="36" viewBox="0 0 36 36" fill="none"><rect x="10" y="6" width="14" height="24" rx="2" fill="#D97706" stroke="#78350F" stroke-width="1.5"/><path d="M4 18 H15 M12 15 L15 18 L12 21" stroke="#DC2626" stroke-width="2" stroke-linecap="round"/></svg>`
+          },
+          {
+            key: "rope",
+            label: "Menarik tali",
+            answer: "Tarikan",
+            thumb: `<svg width="36" height="36" viewBox="0 0 36 36" fill="none"><path d="M6 22 Q18 14 30 20" stroke="#92400E" stroke-width="3" stroke-linecap="round"/><path d="M26 12 H14 M17 9 L14 12 L17 15" stroke="#0284C7" stroke-width="2" stroke-linecap="round"/></svg>`
+          },
+          {
+            key: "chair",
+            label: "Mendorong kursi",
+            answer: "Dorongan",
+            thumb: `<svg width="36" height="36" viewBox="0 0 36 36" fill="none"><path d="M16 10 V28 M16 20 H26 V28" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round"/><path d="M5 18 H13 M10 15 L13 18 L10 21" stroke="#DC2626" stroke-width="2" stroke-linecap="round"/></svg>`
+          }
+        ];
+
+        const boxOffset = state.p05BoxPos === 1 ? 132 : (state.p05BoxPos === -1 ? -46 : 42);
+        const arrowVisible = state.p05BoxPos !== 0;
+        const isPush = state.p05BoxPos === 1;
+
+        card.innerHTML = `
+          <div class="page-header">
+            <div>
+              <div class="page-kicker">P05 · Materi 1</div>
+              <h1>Gaya adalah Dorongan atau Tarikan</h1>
+            </div>
+          </div>
+
+          <div class="narration-box">
+            ${iconBookRead()}
+            <div>
+              <strong>Konsep:</strong> Gaya adalah dorongan atau tarikan yang diberikan pada benda.
+              Saat kita mendorong, benda bergerak menjauhi kita. Saat kita menarik, benda bergerak mendekati kita.
+              <br><span style="font-size:0.9rem;">Contoh: mendorong meja → dorongan · menarik laci → tarikan.</span>
+            </div>
+          </div>
+
+          <div class="two-col">
+            <!-- Left: Interactive Simulation -->
+            <div class="stage-box">
+              <h3>Simulasi Dorong &amp; Tarik</h3>
+              <p>Instruksi: Tekan tombol <strong>DORONG</strong> atau <strong>TARIK</strong>, lalu amati kotaknya.</p>
+
+              <div class="canvas-frame">
+                <svg viewBox="0 0 460 200" class="interactive-svg" role="img" aria-label="Kotak bergeser menjauh saat didorong dan mendekat saat ditarik.">
+                  <rect x="0" y="156" width="460" height="44" fill="#E2E8F0" rx="6"/>
+                  <line x1="12" y1="156" x2="448" y2="156" stroke="#94A3B8" stroke-width="2"/>
+                  <!-- Ruler ticks -->
+                  <g stroke="#94A3B8" stroke-width="1.5">
+                    <line x1="120" y1="156" x2="120" y2="164"/>
+                    <line x1="200" y1="156" x2="200" y2="164"/>
+                    <line x1="280" y1="156" x2="280" y2="164"/>
+                    <line x1="360" y1="156" x2="360" y2="164"/>
+                  </g>
+
+                  <!-- Child on the left -->
+                  <g transform="translate(26, 44)">
+                    <circle cx="34" cy="24" r="16" fill="#FDBA74" stroke="#0F172A" stroke-width="2"/>
+                    <path d="M20 20 C22 6, 46 6, 48 20" fill="#1E293B"/>
+                    <circle cx="40" cy="23" r="2" fill="#0F172A"/>
+                    <path d="M36 30 Q41 33 44 29" fill="none" stroke="#0F172A" stroke-width="1.8" stroke-linecap="round"/>
+                    <path d="M24 42 L44 42 L48 84 L20 84 Z" fill="#0284C7" stroke="#0F172A" stroke-width="2"/>
+                    <path d="M26 84 L20 112 M42 84 L48 112" stroke="#1E293B" stroke-width="7.5" stroke-linecap="round"/>
+                    <path d="M44 54 L88 64" stroke="#FDBA74" stroke-width="8" stroke-linecap="round"/>
+                  </g>
+
+                  <!-- Movable Crate -->
+                  <g id="p05-crate" style="transition: transform 420ms cubic-bezier(0.16,1,0.3,1);" transform="translate(${boxOffset}, 0)">
+                    <rect x="160" y="84" width="78" height="72" rx="8" fill="#F59E0B" stroke="#78350F" stroke-width="2.5"/>
+                    <rect x="168" y="92" width="62" height="56" rx="4" fill="none" stroke="#B45309" stroke-width="1.8"/>
+                    <line x1="168" y1="92" x2="230" y2="148" stroke="#B45309" stroke-width="1.8"/>
+                    <line x1="230" y1="92" x2="168" y2="148" stroke="#B45309" stroke-width="1.8"/>
+                    ${arrowVisible ? (isPush ? `
+                      <g transform="translate(154, 34)">
+                        <rect x="14" y="-8" width="66" height="19" rx="5" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.2"/>
+                        <text x="47" y="5" text-anchor="middle" font-size="12" font-weight="800" fill="#DC2626">dorongan</text>
+                        <line x1="4" y1="22" x2="76" y2="22" stroke="#DC2626" stroke-width="5" stroke-linecap="round"/>
+                        <polygon points="74,13 92,22 74,31" fill="#DC2626"/>
+                      </g>
+                    ` : `
+                      <g transform="translate(154, 34)">
+                        <rect x="18" y="-8" width="58" height="19" rx="5" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.2"/>
+                        <text x="47" y="5" text-anchor="middle" font-size="12" font-weight="800" fill="#0284C7">tarikan</text>
+                        <line x1="88" y1="22" x2="16" y2="22" stroke="#0284C7" stroke-width="5" stroke-linecap="round"/>
+                        <polygon points="18,13 0,22 18,31" fill="#0284C7"/>
+                      </g>
+                    `) : ""}
+                  </g>
+                </svg>
+                <p id="p05-sim-caption" class="alt-caption" style="margin-top:6px;">
+                  ${state.p05BoxPos === 1 ? "Kotak bergerak menjauh dari anak (dorongan)." : state.p05BoxPos === -1 ? "Kotak bergerak mendekati anak (tarikan)." : "Posisi awal kotak di lantai."}
+                </p>
+              </div>
+
+              <div style="display:flex; flex-wrap:wrap; gap:10px;">
+                <button type="button" id="p05-push-btn" class="btn btn-force">DORONG ➔</button>
+                <button type="button" id="p05-pull-btn" class="btn btn-primary">⬅ TARIK</button>
+                <button type="button" id="p05-reset-btn" class="btn btn-outline">Coba Lagi</button>
+              </div>
+            </div>
+
+            <!-- Right: Classify & Coba Jawab -->
+            <div style="display:flex; flex-direction:column; gap:18px;">
+              <div class="info-block">
+                <h3>Kelompokkan 3 Contoh Ini</h3>
+                <p style="font-size:0.9rem;">Pilih apakah kegiatan di bawah termasuk <strong>Dorongan</strong> atau <strong>Tarikan</strong>:</p>
+                <div id="p05-classify-list" style="display:flex; flex-direction:column; gap:10px;"></div>
+                <div id="p05-classify-fb" class="feedback-box is-hidden"></div>
+              </div>
+
+              <div class="info-block">
+                <h3>Coba Jawab</h3>
+                <p>"Saat kamu menekan DORONG, kotak bergerak menjauh atau mendekat? Bagaimana saat menekan TARIK?"</p>
+                <div class="option-list">
+                  <button type="button" class="option-btn ${state.p05CobaJawab === "benar" ? "is-correct" : ""}" data-p05-ans="benar">
+                    <span>DORONG membuat kotak menjauh, TARIK membuat kotak mendekat.</span>
+                  </button>
+                  <button type="button" class="option-btn ${state.p05CobaJawab === "salah" ? "is-wrong" : ""}" data-p05-ans="salah">
+                    <span>DORONG membuat kotak mendekat, TARIK membuat kotak menjauh.</span>
+                  </button>
+                </div>
+                <div id="p05-cj-fb" class="feedback-box ${state.p05CobaJawab === "benar" ? "feedback-success" : state.p05CobaJawab === "salah" ? "feedback-warn" : "is-hidden"}">
+                  <span class="feedback-icon">${state.p05CobaJawab === "benar" ? "✓" : "!"}</span>
+                  <span>${state.p05CobaJawab === "benar" ? "Tepat! Mendorong membuat benda menjauh, menarik membuat benda mendekat." : "Amati arah gerak kotaknya: menjauh berarti dorongan, mendekat berarti tarikan."}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+        mainStage.appendChild(card);
+
+        document.getElementById("p05-push-btn").addEventListener("click", () => {
+          state.p05BoxPos = 1;
+          renderP05();
+        });
+        document.getElementById("p05-pull-btn").addEventListener("click", () => {
+          state.p05BoxPos = -1;
+          renderP05();
+        });
+        document.getElementById("p05-reset-btn").addEventListener("click", () => {
+          state.p05BoxPos = 0;
+          renderP05();
+        });
+
+        const listEl = document.getElementById("p05-classify-list");
+        const cFb = document.getElementById("p05-classify-fb");
+        let correctCount = 0;
+        let answeredCount = 0;
+
+        classifyItems.forEach(item => {
+          const picked = state.p05Classify[item.key];
+          if (picked) answeredCount++;
+          if (picked === item.answer) correctCount++;
+
+          const row = document.createElement("div");
+          row.className = "classify-row";
+          row.innerHTML = `
+            <div class="classify-left">
+              <div class="classify-thumb">${item.thumb}</div>
+              <span style="font-weight:600; font-size:0.92rem;">${item.label}</span>
+            </div>
+            <div class="classify-actions">
+              <button type="button" class="btn btn-sm ${picked === "Dorongan" ? (item.answer === "Dorongan" ? "btn-success" : "btn-force") : "btn-outline"}" data-key="${item.key}" data-val="Dorongan">Dorongan</button>
+              <button type="button" class="btn btn-sm ${picked === "Tarikan" ? (item.answer === "Tarikan" ? "btn-success" : "btn-force") : "btn-outline"}" data-key="${item.key}" data-val="Tarikan">Tarikan</button>
+            </div>
+          `;
+          listEl.appendChild(row);
+        });
+
+        listEl.querySelectorAll("button").forEach(btn => {
+          btn.addEventListener("click", () => {
+            state.p05Classify[btn.dataset.key] = btn.dataset.val;
+            renderP05();
+          });
+        });
+
+        if (answeredCount > 0) {
+          if (correctCount === 3) {
+            cFb.className = "feedback-box feedback-success";
+            cFb.innerHTML = `<span class="feedback-icon">✓</span><span>Hebat! Semua 3 contoh berhasil dikelompokkan dengan tepat.</span>`;
+          } else {
+            cFb.className = "feedback-box feedback-info";
+            cFb.innerHTML = `<span class="feedback-icon">ℹ</span><span>Benar ${correctCount} dari 3 contoh. Pastikan arah geraknya: menjauh = dorongan, mendekat = tarikan.</span>`;
+          }
+        }
+
+        card.querySelectorAll("[data-p05-ans]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            state.p05CobaJawab = btn.dataset.p05Ans;
+            renderP05();
+          });
+        });
+      }
+
+      /* ---------------- P06 MATERI 2 ---------------- */
+      function renderP06() {
+        const card = document.createElement("section");
+        card.className = "page-card";
+
+        const panels = [
+          {
+            id: 1,
+            title: "(1) Bola ditendang",
+            effect: "Benda diam menjadi bergerak",
+            alt: "Bola yang diam bergerak setelah ditendang.",
+            svg: (played) => `
+              <svg viewBox="0 0 280 118" class="interactive-svg">
+                <rect x="0" y="0" width="280" height="90" fill="#F0F9FF" rx="6"/>
+                <rect x="0" y="88" width="280" height="30" fill="#BBF7D0" rx="4"/>
+                <line x1="8" y1="88" x2="272" y2="88" stroke="#22C55E" stroke-width="2.5"/>
+                <!-- Speed trails -->
+                ${played ? `<line x1="92" y1="68" x2="176" y2="68" stroke="#94A3B8" stroke-width="2" stroke-dasharray="5 5"/>` : ""}
+                <!-- Kicking Leg & Shoe -->
+                <g style="transition:transform 320ms cubic-bezier(0.16,1,0.3,1); transform:${played ? "translateX(14px) rotate(-14deg)" : "none"}; transform-origin:34px 36px;">
+                  <rect x="24" y="24" width="16" height="44" rx="5" fill="#1E293B"/>
+                  <path d="M22 66 L66 66 C72 66, 74 78, 66 82 L22 82 Z" fill="#0284C7" stroke="#0F172A" stroke-width="2"/>
+                </g>
+                <!-- Soccer Ball -->
+                <g style="transition: transform 650ms cubic-bezier(0.16,1,0.3,1); transform: ${played ? "translateX(136px)" : "translateX(0px)"};">
+                  <circle cx="88" cy="70" r="17" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.5"/>
+                  <polygon points="88,61 95,67 92,76 84,76 81,67" fill="#0F172A"/>
+                </g>
+                ${played ? `
+                  <line x1="96" y1="30" x2="194" y2="30" stroke="#DC2626" stroke-width="4.5" stroke-linecap="round"/>
+                  <polygon points="192,22 208,30 192,38" fill="#DC2626"/>
+                ` : ""}
+              </svg>
+            `
+          },
+          {
+            id: 2,
+            title: "(2) Bola ditangkap tangan",
+            effect: "Benda bergerak menjadi diam",
+            alt: "Bola yang meluncur ditangkap tangan sehingga berhenti.",
+            svg: (played) => `
+              <svg viewBox="0 0 280 118" class="interactive-svg">
+                <rect x="0" y="0" width="280" height="90" fill="#F0F9FF" rx="6"/>
+                <rect x="0" y="88" width="280" height="30" fill="#BBF7D0" rx="4"/>
+                <!-- Goal net hints -->
+                <path d="M210 14 L268 14 L268 88 M225 14 L225 88 M245 14 L245 88" stroke="#CBD5E1" stroke-width="1.5"/>
+                <!-- Goalkeeper Gloves -->
+                <rect x="206" y="34" width="28" height="42" rx="9" fill="#0284C7" stroke="#0F172A" stroke-width="2"/>
+                <path d="M206 48 L194 44 L194 58 L206 58" fill="#38BDF8" stroke="#0F172A" stroke-width="2"/>
+                <!-- Ball -->
+                <g style="transition: transform 600ms ease-out; transform: ${played ? "translateX(128px)" : "translateX(0px)"};">
+                  <circle cx="56" cy="56" r="17" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.5"/>
+                  <polygon points="56,47 63,53 60,62 52,62 49,53" fill="#0F172A"/>
+                </g>
+                ${played ? `
+                  <line x1="196" y1="22" x2="136" y2="22" stroke="#DC2626" stroke-width="4.5" stroke-linecap="round"/>
+                  <polygon points="138,14 122,22 138,30" fill="#DC2626"/>
+                ` : ""}
+              </svg>
+            `
+          },
+          {
+            id: 3,
+            title: "(3) Bola dipukul tongkat lalu berbelok",
+            effect: "Arah gerak benda berubah",
+            alt: "Bola datang lalu dipukul tongkat sehingga arah geraknya berbelok.",
+            svg: (played) => `
+              <svg viewBox="0 0 280 118" class="interactive-svg">
+                <rect x="0" y="0" width="280" height="90" fill="#F8FAFC" rx="6"/>
+                <rect x="0" y="88" width="280" height="30" fill="#E2E8F0" rx="4"/>
+                <!-- Bat -->
+                <rect x="132" y="42" width="12" height="54" rx="5" fill="#B45309" stroke="#78350F" stroke-width="2"
+                  style="transition:transform 280ms ease; transform:${played ? "rotate(-28deg)" : "rotate(12deg)"}; transform-origin:138px 86px;"/>
+                <path d="M36 74 L132 58 L230 22" fill="none" stroke="#94A3B8" stroke-width="2" stroke-dasharray="5 5"/>
+                <g style="transition: transform 650ms cubic-bezier(0.16,1,0.3,1); transform: ${played ? "translate(192px, -50px)" : "translate(0px, 0px)"};">
+                  <circle cx="36" cy="74" r="13" fill="#FACC15" stroke="#854D0E" stroke-width="2"/>
+                </g>
+                ${played ? `
+                  <line x1="146" y1="54" x2="210" y2="28" stroke="#DC2626" stroke-width="4.5" stroke-linecap="round"/>
+                  <polygon points="205,21 224,23 211,36" fill="#DC2626"/>
+                ` : ""}
+              </svg>
+            `
+          },
+          {
+            id: 4,
+            title: "(4) Plastisin ditekan jari menjadi pipih",
+            effect: "Bentuk benda berubah",
+            alt: "Plastisin bulat ditekan jari sehingga bentuknya menjadi pipih.",
+            svg: (played) => `
+              <svg viewBox="0 0 280 118" class="interactive-svg">
+                <rect x="0" y="0" width="280" height="90" fill="#F8FAFC" rx="6"/>
+                <rect x="0" y="88" width="280" height="30" fill="#E2E8F0" rx="4"/>
+                <!-- Finger pressing -->
+                <g style="transition:transform 450ms ease; transform:${played ? "translateY(22px)" : "translateY(0px)"};">
+                  <rect x="128" y="6" width="24" height="38" rx="12" fill="#FDBA74" stroke="#0F172A" stroke-width="2"/>
+                  <rect x="134" y="34" width="12" height="7" rx="3" fill="#FED7AA"/>
+                </g>
+                <!-- Clay -->
+                <ellipse cx="140" cy="${played ? 78 : 68}" rx="${played ? 54 : 28}" ry="${played ? 11 : 22}" fill="#EC4899" stroke="#831843" stroke-width="2.5" style="transition: all 450ms ease;"/>
+                ${played ? `
+                  <line x1="194" y1="20" x2="194" y2="54" stroke="#DC2626" stroke-width="4.5" stroke-linecap="round"/>
+                  <polygon points="186,52 194,66 202,52" fill="#DC2626"/>
+                ` : ""}
+              </svg>
+            `
+          }
+        ];
+
+        card.innerHTML = `
+          <div class="page-header">
+            <div>
+              <div class="page-kicker">P06 · Materi 2</div>
+              <h1>Gaya Mengubah Benda</h1>
+            </div>
+            <button type="button" id="p06-replay-all" class="btn btn-outline btn-sm">Putar Lagi</button>
+          </div>
+
+          <div class="narration-box">
+            ${iconBookRead()}
+            <div>
+              <strong>Konsep:</strong> Gaya dapat memberi 4 pengaruh pada benda: (1) benda diam menjadi bergerak, (2) benda bergerak menjadi diam, (3) arah gerak benda berubah, (4) bentuk benda berubah.
+            </div>
+          </div>
+
+          <div>
+            <p style="margin-bottom: 12px;">Tekan setiap panel di bawah ini untuk memutar animasi singkat dan melihat panah merah arah gaya:</p>
+            <div class="panels-4" id="p06-panels"></div>
+          </div>
+
+          <div class="info-block">
+            <h3>Coba Jawab</h3>
+            <p class="lead-text">"Karet gelang ditarik menjadi panjang. Apa pengaruh gaya pada karet itu?"</p>
+            <div class="option-list">
+              <button type="button" class="option-btn ${state.p06CobaJawab === "letak" ? "is-wrong" : ""}" data-p06-ans="letak">Letak karet berubah</button>
+              <button type="button" class="option-btn ${state.p06CobaJawab === "diam" ? "is-wrong" : ""}" data-p06-ans="diam">Gerak karet berhenti</button>
+              <button type="button" class="option-btn ${state.p06CobaJawab === "bentuk" ? "is-correct" : ""}" data-p06-ans="bentuk">Bentuk benda berubah (menjadi panjang)</button>
+            </div>
+            <div id="p06-cj-fb" class="feedback-box ${state.p06CobaJawab ? (state.p06CobaJawab === "bentuk" ? "feedback-success" : "feedback-warn") : "is-hidden"}">
+              <span class="feedback-icon">${state.p06CobaJawab === "bentuk" ? "✓" : "!"}</span>
+              <span>${state.p06CobaJawab === "bentuk" ? "Tepat! Gaya tarik mengubah bentuk karet." : "Perhatikan apa yang berubah pada karet: letaknya, geraknya, atau bentuknya?"}</span>
+            </div>
+          </div>
+        `;
+        mainStage.appendChild(card);
+
+        const panelsEl = document.getElementById("p06-panels");
+        panels.forEach(p => {
+          const played = state.p06Played[p.id];
+          const el = document.createElement("div");
+          el.className = "anim-panel";
+          el.setAttribute("role", "button");
+          el.setAttribute("tabindex", "0");
+          el.innerHTML = `
+            <div class="anim-panel-head">
+              <strong>${p.title}</strong>
+              <span style="font-size:0.84rem; color:var(--accent-primary); font-weight:700;">${played ? "Putar Ulang" : "Tekan untuk Putar"}</span>
+            </div>
+            ${p.svg(played)}
+            <div class="anim-effect-label">${played ? "✓ " + p.effect : "Klik panel untuk melihat pengaruh gaya"}</div>
+            <p class="alt-caption" style="text-align:left;">${p.alt}</p>
+          `;
+          const trigger = () => {
+            if (state.p06Played[p.id]) {
+              state.p06Played[p.id] = false;
+              renderP06();
+              setTimeout(() => {
+                state.p06Played[p.id] = true;
+                renderP06();
+              }, 80);
+            } else {
+              state.p06Played[p.id] = true;
+              renderP06();
+            }
+          };
+          el.addEventListener("click", trigger);
+          el.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              trigger();
+            }
+          });
+          panelsEl.appendChild(el);
+        });
+
+        document.getElementById("p06-replay-all").addEventListener("click", () => {
+          state.p06Played = { 1: false, 2: false, 3: false, 4: false };
+          renderP06();
+          setTimeout(() => {
+            state.p06Played = { 1: true, 2: true, 3: true, 4: true };
+            renderP06();
+          }, 120);
+        });
+
+        card.querySelectorAll("[data-p06-ans]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            state.p06CobaJawab = btn.dataset.p06Ans;
+            renderP06();
+          });
+        });
+      }
+
+      /* ---------------- P07 MATERI 3 ---------------- */
+      function renderP07() {
+        const trackMeta = {
+          ubin: {
+            name: "Ubin (licin)",
+            desc: "Permukaan sangat halus, gaya gesek kecil",
+            fill: "#E0F2FE",
+            pattern: `<line x1="80" y1="0" x2="80" y2="56" stroke="#7DD3FC" stroke-width="1"/><line x1="160" y1="0" x2="160" y2="56" stroke="#7DD3FC" stroke-width="1"/><line x1="240" y1="0" x2="240" y2="56" stroke="#7DD3FC" stroke-width="1"/><line x1="320" y1="0" x2="320" y2="56" stroke="#7DD3FC" stroke-width="1"/>`,
+            distX: 344,
+            distLabel: "Meluncur jauh (344 cm)",
+            arrowLen: 26
+          },
+          karpet: {
+            name: "Karpet (agak kasar)",
+            desc: "Permukaan berbulu, gaya gesek sedang",
+            fill: "#FEF3C7",
+            pattern: `<path d="M0 44 Q10 38 20 44 T40 44 T60 44 T80 44 T100 44 T120 44 T140 44 T160 44 T180 44 T200 44 T220 44 T240 44 T260 44 T280 44 T300 44 T320 44 T340 44 T360 44 T380 44 T400 44 T420 44" fill="none" stroke="#F59E0B" stroke-width="2"/>`,
+            distX: 206,
+            distLabel: "Meluncur sedang (206 cm)",
+            arrowLen: 52
+          },
+          amplas: {
+            name: "Amplas (paling kasar)",
+            desc: "Permukaan berpasir kasar, gaya gesek paling besar",
+            fill: "#E2E8F0",
+            pattern: `<circle cx="30" cy="44" r="2" fill="#475569"/><circle cx="52" cy="48" r="2" fill="#475569"/><circle cx="76" cy="43" r="2" fill="#475569"/><circle cx="102" cy="49" r="2" fill="#475569"/><circle cx="130" cy="44" r="2" fill="#475569"/><circle cx="158" cy="48" r="2" fill="#475569"/><circle cx="188" cy="43" r="2" fill="#475569"/><circle cx="218" cy="47" r="2" fill="#475569"/><circle cx="250" cy="45" r="2" fill="#475569"/><circle cx="290" cy="46" r="2" fill="#475569"/><circle cx="330" cy="44" r="2" fill="#475569"/><circle cx="370" cy="47" r="2" fill="#475569"/>`,
+            distX: 98,
+            distLabel: "Berhenti paling cepat (98 cm)",
+            arrowLen: 76
+          }
+        };
+
+        const card = document.createElement("section");
+        card.className = "page-card";
+        card.innerHTML = `
+          <div class="page-header">
+            <div>
+              <div class="page-kicker">P07 · Materi 3</div>
+              <h1>Gaya Otot dan Gaya Gesek</h1>
+            </div>
+          </div>
+
+          <div class="two-col-equal">
+            <div class="info-block">
+              <h3>1. Gaya Otot</h3>
+              <p>Gaya otot adalah gaya yang berasal dari otot tubuh kita, misalnya mengangkat tas, mendorong gerobak, atau menendang bola.</p>
+              <div style="display:flex; align-items:center; gap:14px; margin-top:6px;">
+                <svg viewBox="0 0 185 134" style="width:168px; flex-shrink:0; background:#FFFFFF; border:1px solid var(--border-soft); border-radius:10px;" role="img" aria-label="Anak mengangkat tas dengan gaya otot">
+                  <rect x="0" y="114" width="185" height="20" fill="#F1F5F9"/>
+                  <circle cx="70" cy="28" r="14" fill="#FDBA74" stroke="#0F172A" stroke-width="2"/>
+                  <path d="M58 22 C60 10, 80 10, 82 22" fill="#1E293B"/>
+                  <path d="M58 44 L82 44 L86 86 L54 86 Z" fill="#059669" stroke="#0F172A" stroke-width="2"/>
+                  <path d="M62 86 L58 114 M78 86 L82 114" stroke="#1E293B" stroke-width="7" stroke-linecap="round"/>
+                  <path d="M82 52 L114 ${state.p07BagLifted ? 36 : 66}" stroke="#FDBA74" stroke-width="8" stroke-linecap="round" style="transition:all 300ms ease;"/>
+                  <g style="transition:transform 300ms ease; transform:translateY(${state.p07BagLifted ? -28 : 0}px);">
+                    <rect x="102" y="70" width="40" height="42" rx="7" fill="#0284C7" stroke="#0F172A" stroke-width="2"/>
+                    <rect x="110" y="84" width="24" height="16" rx="3" fill="#38BDF8"/>
+                    <path d="M112 70 L112 62 L132 62 L132 70" fill="none" stroke="#0F172A" stroke-width="2.5"/>
+                  </g>
+                  <rect x="92" y="6" width="84" height="20" rx="5" fill="#ECFDF5" stroke="#059669" stroke-width="1"/>
+                  <text x="134" y="20" text-anchor="middle" font-size="11" font-weight="800" fill="#059669">gaya otot</text>
+                </svg>
+                <div>
+                  <button type="button" id="p07-lift-btn" class="btn btn-outline btn-sm">${state.p07BagLifted ? "Turunkan Tas" : "Angkat Tas"}</button>
+                  <p class="alt-caption" style="text-align:left; margin-top:6px;">Otot lengan menarik tas ke atas.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="info-block">
+              <h3>2. Gaya Gesek</h3>
+              <p>Gaya gesek adalah gaya yang muncul saat dua permukaan bersentuhan. Gaya ini melawan arah gerak benda dan membuat benda melambat atau berhenti.</p>
+              <div class="narration-box" style="margin-top:auto;">
+                ${iconBookRead()}
+                <div>Otot kita menghasilkan gaya otot. Saat benda bergesekan dengan permukaan, muncul gaya gesek yang memperlambat benda.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="stage-box">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">
+              <div>
+                <h3>Simulasi Lintasan Gaya Gesek</h3>
+                <p>Instruksi: Luncurkan kotak pada tiga permukaan: ubin licin, karpet, dan amplas.</p>
+              </div>
+              <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                <button type="button" id="p07-launch-btn" class="btn btn-primary">LUNCURKAN</button>
+                <button type="button" id="p07-reset-btn" class="btn btn-outline">Coba Lagi</button>
+                <button type="button" id="p07-shuffle-btn" class="btn btn-secondary">Tukar Urutan Jalur</button>
+              </div>
+            </div>
+
+            <div class="track-list" id="p07-tracks"></div>
+            <p class="alt-caption">Kotak meluncur jauh di ubin licin dan berhenti dekat di amplas kasar.</p>
+          </div>
+
+          <div class="info-block">
+            <h3>Coba Jawab</h3>
+            <p class="lead-text">"Pada permukaan mana kotak berhenti paling cepat? Mengapa?"</p>
+            <div class="option-list">
+              <button type="button" class="option-btn ${state.p07CobaJawab === "ubin" ? "is-wrong" : ""}" data-p07-ans="ubin">Ubin licin, karena gaya geseknya paling besar.</button>
+              <button type="button" class="option-btn ${state.p07CobaJawab === "karpet" ? "is-wrong" : ""}" data-p07-ans="karpet">Karpet, karena tidak ada gaya gesek.</button>
+              <button type="button" class="option-btn ${state.p07CobaJawab === "amplas" ? "is-correct" : ""}" data-p07-ans="amplas">Amplas, karena permukaannya paling kasar sehingga gaya geseknya paling besar.</button>
+            </div>
+            <div id="p07-cj-fb" class="feedback-box ${state.p07CobaJawab ? (state.p07CobaJawab === "amplas" ? "feedback-success" : "feedback-warn") : "is-hidden"}">
+              <span class="feedback-icon">${state.p07CobaJawab === "amplas" ? "✓" : "!"}</span>
+              <span>${state.p07CobaJawab === "amplas" ? "Tepat! Makin kasar permukaan, makin besar gaya geseknya." : "Bandingkan jarak luncur di tiap jalur. Di mana kotak paling dekat jaraknya?"}</span>
+            </div>
+          </div>
+        `;
+        mainStage.appendChild(card);
+
+        document.getElementById("p07-lift-btn").addEventListener("click", () => {
+          state.p07BagLifted = !state.p07BagLifted;
+          renderP07();
+        });
+
+        const tracksEl = document.getElementById("p07-tracks");
+        state.p07Order.forEach(key => {
+          const t = trackMeta[key];
+          const xPos = state.p07Launched ? t.distX : 18;
+          const row = document.createElement("div");
+          row.className = "track-row";
+          row.innerHTML = `
+            <div class="track-header">
+              <strong>${t.name}</strong>
+              <span style="font-size:0.86rem; color:var(--text-muted); font-variant-numeric:tabular-nums;">${state.p07Launched ? t.distLabel : t.desc}</span>
+            </div>
+            <svg viewBox="0 0 430 64" class="interactive-svg">
+              <rect x="0" y="38" width="430" height="22" rx="4" fill="${t.fill}" stroke="#CBD5E1" stroke-width="1"/>
+              ${t.pattern}
+              ${state.p07Launched ? `
+                <line x1="36" y1="53" x2="${t.distX + 18}" y2="53" stroke="#0284C7" stroke-width="2.5" stroke-dasharray="4 3"/>
+              ` : ""}
+              <g style="transition: transform 850ms cubic-bezier(0.16, 1, 0.3, 1); transform: translateX(${xPos}px);">
+                <rect x="0" y="10" width="38" height="28" rx="5" fill="#F59E0B" stroke="#78350F" stroke-width="2"/>
+                <line x1="8" y1="18" x2="30" y2="18" stroke="#B45309" stroke-width="2"/>
+                ${state.p07Launched ? `
+                  <line x1="-6" y1="24" x2="-${6 + t.arrowLen}" y2="24" stroke="#DC2626" stroke-width="3.5" stroke-linecap="round"/>
+                  <polygon points="-${4 + t.arrowLen},19 -${14 + t.arrowLen},24 -${4 + t.arrowLen},29" fill="#DC2626"/>
+                  <text x="-${10 + t.arrowLen / 2}" y="12" text-anchor="middle" font-size="10" font-weight="800" fill="#DC2626">gaya gesek</text>
+                ` : ""}
+              </g>
+            </svg>
+          `;
+          tracksEl.appendChild(row);
+        });
+
+        document.getElementById("p07-launch-btn").addEventListener("click", () => {
+          state.p07Launched = false;
+          renderP07();
+          setTimeout(() => {
+            state.p07Launched = true;
+            renderP07();
+          }, 50);
+        });
+
+        document.getElementById("p07-reset-btn").addEventListener("click", () => {
+          state.p07Launched = false;
+          renderP07();
+        });
+
+        document.getElementById("p07-shuffle-btn").addEventListener("click", () => {
+          const [first, ...rest] = state.p07Order;
+          state.p07Order = [...rest, first];
+          renderP07();
+        });
+
+        card.querySelectorAll("[data-p07-ans]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            state.p07CobaJawab = btn.dataset.p07Ans;
+            renderP07();
+          });
+        });
+      }
+
+      /* ---------------- P08 MATERI 4 ---------------- */
+      function renderP08() {
+        const card = document.createElement("section");
+        card.className = "page-card";
+        card.innerHTML = `
+          <div class="page-header">
+            <div>
+              <div class="page-kicker">P08 · Materi 4</div>
+              <h1>Gaya Pegas dan Gaya Magnet</h1>
+            </div>
+            <button type="button" id="p08-reset-all" class="btn btn-outline btn-sm">Atur Ulang</button>
+          </div>
+
+          <div class="two-col-equal">
+            <!-- Panel Kiri: Gaya Pegas -->
+            <div class="stage-box">
+              <h3>1. Gaya Pegas</h3>
+              <p>Gaya pegas adalah gaya yang muncul pada benda lentur seperti pegas atau karet saat ditarik atau ditekan, lalu benda kembali ke bentuk semula. Contoh: pulpen yang dapat ditekan dan ketapel.</p>
+              <div class="canvas-frame" style="text-align:center;">
+                <svg id="p08-spring-svg" viewBox="0 0 280 194" class="interactive-svg" role="img" aria-label="Pegas yang dapat ditarik dan dilepas hingga kembali ke panjang semula" style="max-height:194px; cursor:ns-resize;">
+                  <rect x="60" y="8" width="160" height="12" rx="4" fill="#334155"/>
+                  <path id="p08-spring-path" d="" fill="none" stroke="#0284C7" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  <g id="p08-spring-handle" style="cursor:grab;">
+                    <rect x="106" y="106" width="68" height="26" rx="8" fill="#F59E0B" stroke="#78350F" stroke-width="2"/>
+                    <text x="140" y="123" text-anchor="middle" font-size="11" font-weight="800" fill="#0F172A">TARIK</text>
+                  </g>
+                </svg>
+                <div style="display:flex; gap:8px; justify-content:center; margin-top:8px;">
+                  <button type="button" id="p08-stretch-btn" class="btn btn-primary btn-sm">Tarik &amp; Lepaskan Pegas</button>
+                </div>
+                <p class="alt-caption" style="margin-top:6px;">Seret pegangan kuning ke bawah lalu lepaskan, atau tekan tombol.</p>
+              </div>
+            </div>
+
+            <!-- Panel Kanan: Gaya Magnet -->
+            <div class="stage-box">
+              <h3>2. Gaya Magnet</h3>
+              <p>Gaya magnet adalah gaya tarik atau tolak magnet. Magnet dapat menarik benda dari besi atau baja, bahkan tanpa bersentuhan.</p>
+              <div class="canvas-frame">
+                <svg id="p08-magnet-svg" viewBox="0 0 360 194" class="interactive-svg" role="img" aria-label="Magnet menarik paku dan klip, tetapi tidak menarik kayu dan plastik.">
+                  <rect x="0" y="158" width="360" height="36" fill="#E2E8F0" rx="6"/>
+                  <!-- Paku (besi) -->
+                  <g id="obj-paku" style="transition: all 240ms ease; cursor:pointer;">
+                    <path d="M46 148 L78 148 M44 142 L44 154" stroke="#475569" stroke-width="4.5" stroke-linecap="round"/>
+                    <text x="61" y="178" text-anchor="middle" font-size="11" font-weight="700" fill="#0F172A">Paku</text>
+                  </g>
+                  <!-- Klip kertas (besi) -->
+                  <g id="obj-klip" style="transition: all 240ms ease; cursor:pointer;">
+                    <rect x="132" y="140" width="24" height="12" rx="6" fill="none" stroke="#475569" stroke-width="2.5"/>
+                    <text x="144" y="178" text-anchor="middle" font-size="11" font-weight="700" fill="#0F172A">Klip</text>
+                  </g>
+                  <!-- Kayu -->
+                  <g id="obj-kayu" style="cursor:pointer;">
+                    <rect x="206" y="138" width="38" height="16" rx="3" fill="#B45309" stroke="#78350F" stroke-width="1.5"/>
+                    <line x1="212" y1="144" x2="238" y2="144" stroke="#78350F" stroke-width="1"/>
+                    <text x="225" y="178" text-anchor="middle" font-size="11" font-weight="700" fill="#0F172A">Kayu</text>
+                  </g>
+                  <!-- Plastik -->
+                  <g id="obj-plastik" style="cursor:pointer;">
+                    <rect x="288" y="136" width="34" height="18" rx="4" fill="#38BDF8" stroke="#0369A1" stroke-width="1.5"/>
+                    <text x="305" y="178" text-anchor="middle" font-size="11" font-weight="700" fill="#0F172A">Plastik</text>
+                  </g>
+
+                  <!-- Draggable Bar Magnet with subtle field rings -->
+                  <g id="p08-magnet-node" style="cursor:grab;">
+                    <ellipse cx="0" cy="0" rx="52" ry="30" fill="none" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="4 4"/>
+                    <rect x="-38" y="-16" width="38" height="32" rx="4" fill="#DC2626" stroke="#0F172A" stroke-width="2"/>
+                    <rect x="0" y="-16" width="38" height="32" rx="4" fill="#0284C7" stroke="#0F172A" stroke-width="2"/>
+                    <text x="-19" y="5" text-anchor="middle" font-size="13" font-weight="800" fill="#FFFFFF">U</text>
+                    <text x="19" y="5" text-anchor="middle" font-size="13" font-weight="800" fill="#FFFFFF">S</text>
+                  </g>
+                </svg>
+                <p id="p08-mag-status" class="alt-caption" style="margin-top:6px;">Geser magnet batang mendekati tiap benda (atau klik bendanya).</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="info-block">
+            <h3>Coba Jawab</h3>
+            <p class="lead-text">"Dekatkan magnet pada paku, klip kertas, kayu, dan plastik. Benda apa saja yang ditarik magnet?"</p>
+            <div style="display:flex; flex-wrap:wrap; gap:12px;">
+              ${["paku", "klip", "kayu", "plastik"].map(k => {
+                const labels = { paku: "Paku", klip: "Klip kertas", kayu: "Kayu", plastik: "Plastik" };
+                const checked = state.p08Checks[k];
+                return `<label style="display:inline-flex; align-items:center; gap:8px; padding:10px 16px; border:1px solid ${checked ? "var(--accent-primary)" : "var(--border-hairline)"}; background:${checked ? "var(--accent-primary-soft)" : "#FFFFFF"}; border-radius:8px; cursor:pointer; font-weight:600;">
+                  <input type="checkbox" data-p08-chk="${k}" ${checked ? "checked" : ""} style="width:18px; height:18px;"/>
+                  <span>${labels[k]}</span>
+                </label>`;
+              }).join("")}
+            </div>
+            <div>
+              <button type="button" id="p08-check-btn" class="btn btn-primary">Periksa Jawaban</button>
+            </div>
+            <div id="p08-cj-fb" class="feedback-box ${state.p08CheckResult ? (state.p08CheckResult === "ok" ? "feedback-success" : "feedback-warn") : "is-hidden"}">
+              <span class="feedback-icon">${state.p08CheckResult === "ok" ? "✓" : "!"}</span>
+              <span>${state.p08CheckResult === "ok" ? "Tepat! Magnet menarik paku dan klip kertas karena terbuat dari besi." : "Coba dekatkan magnet pada tiap benda satu per satu dan amati mana yang bergerak."}</span>
+            </div>
+          </div>
+        `;
+        mainStage.appendChild(card);
+
+        /* --- Spring Drag & Bounce --- */
+        const springSvg = document.getElementById("p08-spring-svg");
+        const springPath = document.getElementById("p08-spring-path");
+        const springHandle = document.getElementById("p08-spring-handle");
+        let springDragging = false;
+        let springAnimId = null;
+
+        function drawSpring(stretch) {
+          const topY = 20;
+          const baseLen = 82;
+          const endY = topY + baseLen + stretch;
+          const coils = 7;
+          const step = (endY - topY - 12) / coils;
+          let d = `M 140 ${topY} L 140 ${topY + 6}`;
+          for (let i = 0; i < coils; i++) {
+            const y1 = topY + 6 + i * step + step * 0.25;
+            const y2 = topY + 6 + i * step + step * 0.75;
+            const xOff = i % 2 === 0 ? 116 : 164;
+            d += ` L ${xOff} ${y1} L ${xOff === 116 ? 164 : 116} ${y2}`;
+          }
+          d += ` L 140 ${endY}`;
+          springPath.setAttribute("d", d);
+          springHandle.setAttribute("transform", `translate(0, ${endY - 106})`);
+        }
+        drawSpring(state.p08SpringStretch);
+
+        function releaseSpring(startStretch) {
+          cancelAnimationFrame(springAnimId);
+          let t = 0;
+          function step() {
+            t += 0.12;
+            const decay = Math.exp(-t * 0.65);
+            const cur = startStretch * decay * Math.cos(t * 2.4);
+            state.p08SpringStretch = cur;
+            drawSpring(cur);
+            if (decay > 0.02) {
+              springAnimId = requestAnimationFrame(step);
+            } else {
+              state.p08SpringStretch = 0;
+              drawSpring(0);
+            }
+          }
+          springAnimId = requestAnimationFrame(step);
+        }
+
+        springHandle.addEventListener("pointerdown", (e) => {
+          springDragging = true;
+          cancelAnimationFrame(springAnimId);
+          springHandle.setPointerCapture(e.pointerId);
+        });
+
+        springSvg.addEventListener("pointermove", (e) => {
+          if (!springDragging) return;
+          const pt = springSvg.getBoundingClientRect();
+          const relY = ((e.clientY - pt.top) / pt.height) * 194;
+          const stretch = Math.max(-18, Math.min(58, relY - 106));
+          state.p08SpringStretch = stretch;
+          drawSpring(stretch);
+        });
+
+        const endSpringDrag = () => {
+          if (!springDragging) return;
+          springDragging = false;
+          releaseSpring(state.p08SpringStretch);
+        };
+        springSvg.addEventListener("pointerup", endSpringDrag);
+        springSvg.addEventListener("pointercancel", endSpringDrag);
+
+        document.getElementById("p08-stretch-btn").addEventListener("click", () => {
+          state.p08SpringStretch = 54;
+          drawSpring(54);
+          setTimeout(() => releaseSpring(54), 240);
+        });
+
+        /* --- Magnet Drag & Attraction --- */
+        const magSvg = document.getElementById("p08-magnet-svg");
+        const magNode = document.getElementById("p08-magnet-node");
+        const pakuEl = document.getElementById("obj-paku");
+        const klipEl = document.getElementById("obj-klip");
+        const kayuEl = document.getElementById("obj-kayu");
+        const plastikEl = document.getElementById("obj-plastik");
+        const magStatus = document.getElementById("p08-mag-status");
+
+        let magDragging = false;
+
+        function updateMagnetUI() {
+          const { x, y } = state.p08Magnet;
+          magNode.setAttribute("transform", `translate(${x}, ${y})`);
+
+          const dist = (ox, oy) => Math.hypot(x - ox, y - oy);
+          if (dist(61, 148) < 58) state.p08Attached.paku = true;
+          if (dist(144, 146) < 58) state.p08Attached.klip = true;
+
+          if (state.p08Attached.paku) {
+            pakuEl.setAttribute("transform", `translate(${x - 86}, ${y - 134})`);
+          } else {
+            pakuEl.setAttribute("transform", "translate(0, 0)");
+          }
+
+          if (state.p08Attached.klip) {
+            klipEl.setAttribute("transform", `translate(${x - 118}, ${y - 128})`);
+          } else {
+            klipEl.setAttribute("transform", "translate(0, 0)");
+          }
+
+          if (dist(225, 146) < 56) {
+            magStatus.textContent = "Kayu tidak bergerak! Magnet tidak menarik kayu.";
+          } else if (dist(305, 146) < 56) {
+            magStatus.textContent = "Plastik tidak bergerak! Magnet tidak menarik plastik.";
+          } else if (state.p08Attached.paku || state.p08Attached.klip) {
+            magStatus.textContent = "Benda dari besi menempel pada magnet!";
+          } else {
+            magStatus.textContent = "Geser magnet batang mendekati tiap benda (atau klik bendanya).";
+          }
+        }
+        updateMagnetUI();
+
+        magNode.addEventListener("pointerdown", (e) => {
+          magDragging = true;
+          magNode.setPointerCapture(e.pointerId);
+        });
+
+        magSvg.addEventListener("pointermove", (e) => {
+          if (!magDragging) return;
+          const rect = magSvg.getBoundingClientRect();
+          const mx = Math.max(40, Math.min(320, ((e.clientX - rect.left) / rect.width) * 360));
+          const my = Math.max(24, Math.min(140, ((e.clientY - rect.top) / rect.height) * 194));
+          state.p08Magnet = { x: mx, y: my };
+          updateMagnetUI();
+        });
+
+        const stopMagDrag = () => { magDragging = false; };
+        magSvg.addEventListener("pointerup", stopMagDrag);
+        magSvg.addEventListener("pointercancel", stopMagDrag);
+
+        pakuEl.addEventListener("click", () => {
+          state.p08Magnet = { x: 65, y: 118 };
+          state.p08Attached.paku = true;
+          updateMagnetUI();
+        });
+        klipEl.addEventListener("click", () => {
+          state.p08Magnet = { x: 144, y: 118 };
+          state.p08Attached.klip = true;
+          updateMagnetUI();
+        });
+        kayuEl.addEventListener("click", () => {
+          state.p08Magnet = { x: 225, y: 118 };
+          updateMagnetUI();
+        });
+        plastikEl.addEventListener("click", () => {
+          state.p08Magnet = { x: 305, y: 118 };
+          updateMagnetUI();
+        });
+
+        document.getElementById("p08-reset-all").addEventListener("click", () => {
+          state.p08SpringStretch = 0;
+          state.p08Magnet = { x: 240, y: 62 };
+          state.p08Attached = { paku: false, klip: false };
+          renderP08();
+        });
+
+        card.querySelectorAll("[data-p08-chk]").forEach(chk => {
+          chk.addEventListener("change", () => {
+            state.p08Checks[chk.dataset.p08Chk] = chk.checked;
+            renderP08();
+          });
+        });
+
+        document.getElementById("p08-check-btn").addEventListener("click", () => {
+          const { paku, klip, kayu, plastik } = state.p08Checks;
+          state.p08CheckResult = (paku && klip && !kayu && !plastik) ? "ok" : "warn";
+          renderP08();
+        });
+      }
+
+      /* ---------------- P09 MATERI 5 ---------------- */
+      function renderP09() {
+        const card = document.createElement("section");
+        card.className = "page-card";
+        card.innerHTML = `
+          <div class="page-header">
+            <div>
+              <div class="page-kicker">P09 · Materi 5</div>
+              <h1>Gaya Gravitasi</h1>
+            </div>
+          </div>
+
+          <div class="narration-box">
+            ${iconBookRead()}
+            <div>
+              <strong>Konsep:</strong> Gaya gravitasi adalah gaya tarik bumi yang menarik benda ke arah bawah, menuju pusat bumi.
+              Karena gravitasi, benda yang dilepas akan jatuh dan kita tidak melayang di udara.
+              <br><span style="font-size:0.9rem;">Contoh: buah yang jatuh dari pohon, bola yang dilempar ke atas lalu turun lagi.</span>
+            </div>
+          </div>
+
+          <div class="two-col">
+            <div class="stage-box">
+              <h3>Simulasi Jatuhnya Apel dan Bola</h3>
+              <p>Tekan tombol <strong>LEPASKAN</strong> pada apel dan bola, lalu amati arah geraknya:</p>
+              <div class="canvas-frame">
+                <svg viewBox="0 0 460 236" class="interactive-svg" role="img" aria-label="Bola dan apel jatuh ke bawah; panah menunjuk ke bawah menuju bumi.">
+                  <rect x="0" y="0" width="460" height="176" fill="#F0F9FF" rx="6"/>
+                  <!-- Soft clouds -->
+                  <ellipse cx="220" cy="34" rx="34" ry="12" fill="#FFFFFF"/>
+                  <ellipse cx="240" cy="28" rx="22" ry="10" fill="#FFFFFF"/>
+
+                  <!-- Earth globe curve at bottom -->
+                  <path d="M0 176 Q230 156 460 176 L460 236 L0 236 Z" fill="#0284C7"/>
+                  <path d="M40 184 Q140 168 230 176 Q340 184 420 176 L460 176 Q230 156 0 176 Z" fill="#22C55E"/>
+                  <!-- Downward Earth arrows -->
+                  <path d="M160 184 V196 M230 182 V196 M300 184 V196" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+                  <text x="230" y="218" text-anchor="middle" font-size="13" font-weight="800" fill="#FFFFFF">Pusat Bumi (menarik benda ke bawah)</text>
+
+                  <!-- Tree -->
+                  <rect x="66" y="88" width="22" height="84" fill="#92400E"/>
+                  <circle cx="77" cy="64" r="46" fill="#16A34A"/>
+                  <circle cx="50" cy="72" r="28" fill="#15803D"/>
+                  <circle cx="104" cy="70" r="30" fill="#22C55E"/>
+
+                  <!-- Falling Apple -->
+                  <g style="transition: transform 620ms cubic-bezier(0.55, 0.05, 0.9, 0.5); transform: translateY(${state.p09AppleDropped ? 84 : 0}px);">
+                    <circle cx="106" cy="74" r="10.5" fill="#DC2626" stroke="#7F1D1D" stroke-width="1.5"/>
+                    <path d="M106 63 L110 58" stroke="#15803D" stroke-width="2"/>
+                  </g>
+                  ${state.p09AppleDropped ? `
+                    <line x1="130" y1="86" x2="130" y2="140" stroke="#DC2626" stroke-width="4" stroke-linecap="round"/>
+                    <polygon points="122,138 130,154 138,138" fill="#DC2626"/>
+                    <text x="142" y="118" font-size="11" font-weight="800" fill="#DC2626">gaya gravitasi</text>
+                  ` : ""}
+
+                  <!-- Child holding ball -->
+                  <g transform="translate(274, 62)">
+                    <circle cx="34" cy="22" r="15" fill="#FDBA74" stroke="#0F172A" stroke-width="2"/>
+                    <path d="M20 18 C22 4, 46 4, 48 18" fill="#1E293B"/>
+                    <path d="M24 38 L44 38 L48 78 L20 78 Z" fill="#F59E0B" stroke="#0F172A" stroke-width="2"/>
+                    <path d="M26 78 L22 108 M42 78 L46 108" stroke="#1E293B" stroke-width="7" stroke-linecap="round"/>
+                    <path d="M44 48 L74 36" stroke="#FDBA74" stroke-width="7" stroke-linecap="round"/>
+                  </g>
+
+                  <!-- Falling Ball -->
+                  <g style="transition: transform 620ms cubic-bezier(0.55, 0.05, 0.9, 0.5); transform: translateY(${state.p09BallDropped ? 64 : 0}px);">
+                    <circle cx="358" cy="96" r="14" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.5"/>
+                    <polygon points="358,89 364,94 361,101 355,101 352,94" fill="#0F172A"/>
+                  </g>
+                  ${state.p09BallDropped ? `
+                    <line x1="386" y1="100" x2="386" y2="148" stroke="#DC2626" stroke-width="4" stroke-linecap="round"/>
+                    <polygon points="378,146 386,162 394,146" fill="#DC2626"/>
+                    <text x="396" y="132" font-size="11" font-weight="800" fill="#DC2626">gaya gravitasi</text>
+                  ` : ""}
+                </svg>
+                <p class="alt-caption" style="margin-top:6px;">Bola dan apel jatuh ke bawah; panah menunjuk ke bawah menuju bumi.</p>
+              </div>
+
+              <div style="display:flex; flex-wrap:wrap; gap:10px;">
+                <button type="button" id="p09-drop-apple" class="btn btn-force">LEPASKAN APEL</button>
+                <button type="button" id="p09-drop-ball" class="btn btn-primary">LEPASKAN BOLA</button>
+                <button type="button" id="p09-reset" class="btn btn-outline">Coba Lagi</button>
+              </div>
+            </div>
+
+            <div class="info-block">
+              <h3>Coba Jawab</h3>
+              <p class="lead-text">"Saat bola dilepas, ke arah mana bola bergerak? Gaya apa yang menariknya?"</p>
+              <div class="option-list">
+                <button type="button" class="option-btn ${state.p09CobaJawab === "atas" ? "is-wrong" : ""}" data-p09-ans="atas">Ke atas, ditarik gaya otot</button>
+                <button type="button" class="option-btn ${state.p09CobaJawab === "bawah" ? "is-correct" : ""}" data-p09-ans="bawah">Ke bawah, ditarik gaya gravitasi</button>
+                <button type="button" class="option-btn ${state.p09CobaJawab === "melayang" ? "is-wrong" : ""}" data-p09-ans="melayang">Tetap melayang di udara</button>
+              </div>
+              <div id="p09-cj-fb" class="feedback-box ${state.p09CobaJawab ? (state.p09CobaJawab === "bawah" ? "feedback-success" : "feedback-warn") : "is-hidden"}">
+                <span class="feedback-icon">${state.p09CobaJawab === "bawah" ? "✓" : "!"}</span>
+                <span>${state.p09CobaJawab === "bawah" ? "Tepat! Gaya gravitasi menarik benda ke bawah." : "Lihat arah panah dan arah jatuhnya bola. Ke arah mana tarikan bumi?"}</span>
+              </div>
+            </div>
+          </div>
+        `;
+        mainStage.appendChild(card);
+
+        document.getElementById("p09-drop-apple").addEventListener("click", () => {
+          state.p09AppleDropped = true;
+          renderP09();
+        });
+        document.getElementById("p09-drop-ball").addEventListener("click", () => {
+          state.p09BallDropped = true;
+          renderP09();
+        });
+        document.getElementById("p09-reset").addEventListener("click", () => {
+          state.p09AppleDropped = false;
+          state.p09BallDropped = false;
+          renderP09();
+        });
+
+        card.querySelectorAll("[data-p09-ans]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            state.p09CobaJawab = btn.dataset.p09Ans;
+            renderP09();
+          });
+        });
+      }
+
+      /* ---------------- P10 RANGKUMAN ---------------- */
+      function renderP10() {
+        const card = document.createElement("section");
+        card.className = "page-card";
+        card.innerHTML = `
+          <div class="page-header">
+            <div>
+              <div class="page-kicker">P10 · Refleksi &amp; Rangkuman</div>
+              <h1>Rangkuman – Gaya di Sekitar Kita</h1>
+            </div>
+          </div>
+
+          <div class="narration-box">
+            ${iconBookRead()}
+            <div>Gaya adalah dorongan atau tarikan. Gaya dapat mengubah gerak dan bentuk benda. Ada gaya otot, gesek, pegas, magnet, dan gravitasi.</div>
+          </div>
+
+          <div class="mindmap-wrap">
+            <div class="mindmap-center">GAYA</div>
+            <!-- SVG Connector lines -->
+            <svg viewBox="0 0 600 32" style="width:100%; max-width:760px; height:32px; margin:0 auto; display:block;" aria-hidden="true">
+              <path d="M300 0 V14 M100 32 V14 H500 V32 M300 14 V32" fill="none" stroke="#94A3B8" stroke-width="2.5"/>
+            </svg>
+            <div class="mindmap-grid">
+              <div class="mindmap-branch">
+                <h3>1. Pengertian</h3>
+                <p>Gaya = <strong>dorongan</strong> atau <strong>tarikan</strong> yang diberikan pada suatu benda.</p>
+                <div style="display:flex; gap:8px; margin-top:auto;">
+                  <span style="font-size:0.86rem; padding:4px 8px; background:#FEF2F2; color:#DC2626; border-radius:6px; font-weight:700;">Dorong ➔ menjauh</span>
+                  <span style="font-size:0.86rem; padding:4px 8px; background:#E0F2FE; color:#0284C7; border-radius:6px; font-weight:700;">⬅ Tarik mendekat</span>
+                </div>
+              </div>
+              <div class="mindmap-branch">
+                <h3>2. Empat Pengaruh</h3>
+                <ul style="margin:0; padding-left:18px; color:var(--text-secondary); display:flex; flex-direction:column; gap:6px;">
+                  <li>Benda diam menjadi bergerak</li>
+                  <li>Benda bergerak menjadi diam</li>
+                  <li>Arah gerak benda berubah</li>
+                  <li>Bentuk benda berubah</li>
+                </ul>
+              </div>
+              <div class="mindmap-branch">
+                <h3>3. Lima Macam Gaya</h3>
+                <div class="force-mini-list">
+                  <div class="force-mini-item">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.2"><path d="M6 18 L12 8 L18 14"/></svg>
+                    <span><strong>Otot:</strong> mengangkat tas</span>
+                  </div>
+                  <div class="force-mini-item">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#D97706" stroke-width="2.2"><line x1="3" y1="18" x2="21" y2="18"/><rect x="7" y="10" width="10" height="8" rx="1"/></svg>
+                    <span><strong>Gesek:</strong> rem sepeda</span>
+                  </div>
+                  <div class="force-mini-item">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0284C7" stroke-width="2.2"><path d="M7 4 L17 8 L7 12 L17 16 L7 20"/></svg>
+                    <span><strong>Pegas:</strong> pulpen ditekan</span>
+                  </div>
+                  <div class="force-mini-item">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#DC2626" stroke-width="2.2"><path d="M6 6 V14 C6 18, 18 18, 18 14 V6"/></svg>
+                    <span><strong>Magnet:</strong> paku menempel</span>
+                  </div>
+                  <div class="force-mini-item">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#DC2626" stroke-width="2.2"><circle cx="12" cy="8" r="4"/><path d="M12 14 V21 M9 18 L12 21 L15 18"/></svg>
+                    <span><strong>Gravitasi:</strong> apel jatuh</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="info-block">
+            <h3>Refleksi Belajar</h3>
+            <p>Lengkapi kalimat berikut: <strong>"Gaya adalah ... atau ..."</strong></p>
+            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:10px;">
+              <span>Gaya adalah</span>
+              <select id="p10-fill1" class="text-input" style="width:auto; min-width:140px;">
+                <option value="">-- pilih --</option>
+                <option value="dorongan" ${state.p10Fill1 === "dorongan" ? "selected" : ""}>dorongan</option>
+                <option value="pantulan" ${state.p10Fill1 === "pantulan" ? "selected" : ""}>pantulan</option>
+              </select>
+              <span>atau</span>
+              <select id="p10-fill2" class="text-input" style="width:auto; min-width:140px;">
+                <option value="">-- pilih --</option>
+                <option value="tarikan" ${state.p10Fill2 === "tarikan" ? "selected" : ""}>tarikan</option>
+                <option value="cahaya" ${state.p10Fill2 === "cahaya" ? "selected" : ""}>cahaya</option>
+              </select>
+            </div>
+            <p style="margin-top:8px;"><strong>Pertanyaan Refleksi:</strong> "Gaya apa yang paling sering kamu gunakan hari ini? Ceritakan satu contoh dari rumahmu."</p>
+            <input id="p10-ref-input" type="text" class="text-input" placeholder="Contoh: Gaya otot saat mengangkat tas atau mendorong pintu..." value="${escapeAttr(state.p10Reflection)}"/>
+            <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:4px;">
+              <button type="button" id="p10-check-btn" class="btn btn-primary">Periksa Refleksi</button>
+              <button type="button" id="p10-quiz-btn" class="btn btn-success">Mulai Kuis ▶</button>
+              <button type="button" id="p10-repeat-btn" class="btn btn-outline">Ulangi Materi</button>
+            </div>
+            <div id="p10-fb" class="feedback-box ${state.p10Checked ? (state.p10Checked === "ok" ? "feedback-success" : "feedback-warn") : "is-hidden"}">
+              <span class="feedback-icon">${state.p10Checked === "ok" ? "✓" : "!"}</span>
+              <span>${state.p10Checked === "ok" ? "Hebat! Kamu sudah memahami gaya. Yuk, coba kuis." : "Ingat: gaya adalah dorongan atau tarikan. Coba cari contohnya di sekitarmu."}</span>
+            </div>
+          </div>
+        `;
+        mainStage.appendChild(card);
+
+        const f1 = document.getElementById("p10-fill1");
+        const f2 = document.getElementById("p10-fill2");
+        const refInp = document.getElementById("p10-ref-input");
+
+        f1.addEventListener("change", () => { state.p10Fill1 = f1.value; });
+        f2.addEventListener("change", () => { state.p10Fill2 = f2.value; });
+        refInp.addEventListener("input", () => { state.p10Reflection = refInp.value; });
+
+        document.getElementById("p10-check-btn").addEventListener("click", () => {
+          const valid = state.p10Fill1 === "dorongan" && state.p10Fill2 === "tarikan" && state.p10Reflection.trim().length > 2;
+          state.p10Checked = valid ? "ok" : "warn";
+          renderP10();
+        });
+        document.getElementById("p10-quiz-btn").addEventListener("click", tryOpenQuiz);
+        document.getElementById("p10-repeat-btn").addEventListener("click", () => navigateTo("P05"));
+      }
+
+      /* ---------------- Q1 PILIHAN GANDA ---------------- */
+      function renderQ1() {
+        const opts = [
+          { id: "A", text: "A. Tarikan" },
+          { id: "B", text: "B. Dorongan" },
+          { id: "C", text: "C. Pantulan" },
+          { id: "D", text: "D. Tidak ada gaya karena laci tidak terlihat bergerak." }
+        ];
+
+        const card = document.createElement("section");
+        card.className = "page-card";
+        card.innerHTML = `
+          <div class="page-header">
+            <div>
+              <div class="page-kicker">Kuis · Soal 1 dari 3 · Pilihan Ganda</div>
+              <h1>Mengidentifikasi Pengertian Gaya</h1>
+            </div>
+            <span style="font-size:0.9rem; color:var(--text-muted); font-variant-numeric:tabular-nums;">Percobaan: ${state.q1Attempts}</span>
+          </div>
+
+          <div class="two-col">
+            <div class="stage-box" style="align-items:center;">
+              <div class="canvas-frame" style="width:100%;">
+                <svg viewBox="0 0 320 184" class="interactive-svg" role="img" aria-label="Rina menarik laci meja sampai terbuka">
+                  <rect x="0" y="150" width="320" height="34" fill="#E2E8F0" rx="4"/>
+                  <!-- Desk -->
+                  <rect x="160" y="78" width="120" height="72" fill="#D97706" stroke="#78350F" stroke-width="2"/>
+                  <rect x="150" y="70" width="140" height="12" rx="3" fill="#B45309" stroke="#78350F" stroke-width="2"/>
+                  <!-- Open Drawer -->
+                  <rect x="116" y="90" width="56" height="28" fill="#FDE68A" stroke="#78350F" stroke-width="2"/>
+                  <circle cx="124" cy="104" r="4" fill="#78350F"/>
+                  <!-- Rina pulling drawer -->
+                  <circle cx="70" cy="54" r="16" fill="#FDBA74" stroke="#0F172A" stroke-width="2"/>
+                  <path d="M56 48 C56 32, 84 32, 84 48" fill="#1E293B"/>
+                  <path d="M58 72 L82 72 L86 116 L54 116 Z" fill="#EC4899" stroke="#0F172A" stroke-width="2"/>
+                  <path d="M62 116 L56 150 M78 116 L84 150" stroke="#1E293B" stroke-width="7" stroke-linecap="round"/>
+                  <path d="M80 86 L122 104" stroke="#FDBA74" stroke-width="7" stroke-linecap="round"/>
+                  <!-- Arrow -->
+                  <line x1="154" y1="44" x2="94" y2="44" stroke="#0284C7" stroke-width="4.5" stroke-linecap="round"/>
+                  <polygon points="96,37 82,44 96,51" fill="#0284C7"/>
+                </svg>
+              </div>
+              <p class="alt-caption">Rina menarik laci meja sampai terbuka.</p>
+            </div>
+
+            <div class="info-block">
+              <p class="lead-text" style="font-weight:700;">Rina menarik laci meja sampai terbuka. Gaya yang diberikan Rina pada laci berupa ....</p>
+              <div class="option-list" id="q1-options"></div>
+
+              <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:6px;">
+                ${state.q1Feedback === "wrong" ? `<button type="button" id="q1-retry" class="btn btn-outline">Coba Lagi</button>` : ""}
+                ${state.q1Attempts >= 2 && !state.q1Correct ? `<button type="button" id="q1-read-again" class="btn btn-secondary">Baca Lagi (P05)</button>` : ""}
+                ${state.q1Correct ? `<button type="button" id="q1-next-btn" class="btn btn-primary">Lanjut ke Soal 2 ▶</button>` : ""}
+              </div>
+
+              <div id="q1-fb" class="feedback-box ${state.q1Feedback ? (state.q1Feedback === "correct" ? "feedback-success" : "feedback-warn") : "is-hidden"}">
+                <span class="feedback-icon">${state.q1Feedback === "correct" ? "✓" : "!"}</span>
+                <span>${state.q1Feedback === "correct" ? "Tepat! Menarik laci adalah gaya berupa tarikan." : "Belum tepat. Ingat, gaya adalah dorongan atau tarikan. Perhatikan arah gerak laci: menjauhi atau mendekati Rina?"}</span>
+              </div>
+            </div>
+          </div>
+        `;
+        mainStage.appendChild(card);
+
+        const optsEl = document.getElementById("q1-options");
+        opts.forEach(o => {
+          const b = document.createElement("button");
+          b.type = "button";
+          let cls = "option-btn";
+          if (state.q1Selected === o.id) {
+            cls += (o.id === "A" ? " is-correct" : " is-wrong");
+          }
+          b.className = cls;
+          b.disabled = state.q1Correct;
+          b.textContent = o.text;
+          b.addEventListener("click", () => {
+            state.q1Selected = o.id;
+            state.q1Attempts += 1;
+            if (o.id === "A") {
+              state.q1Correct = true;
+              state.q1Feedback = "correct";
+            } else {
+              state.q1Feedback = "wrong";
+            }
+            renderQ1();
+          });
+          optsEl.appendChild(b);
+        });
+
+        const retryBtn = document.getElementById("q1-retry");
+        if (retryBtn) {
+          retryBtn.addEventListener("click", () => {
+            state.q1Selected = null;
+            state.q1Feedback = null;
+            renderQ1();
+          });
+        }
+        const readBtn = document.getElementById("q1-read-again");
+        if (readBtn) readBtn.addEventListener("click", () => navigateTo("P05"));
+        const nextBtn = document.getElementById("q1-next-btn");
+        if (nextBtn) nextBtn.addEventListener("click", () => navigateTo("Q2"));
+      }
+
+      /* ---------------- Q2 MENJODOHKAN ---------------- */
+      function renderQ2() {
+        const events = [
+          {
+            id: 1,
+            text: "1. Bola yang diam ditendang.",
+            key: "b",
+            icon: `<svg width="28" height="28" viewBox="0 0 28 28" fill="none"><circle cx="10" cy="16" r="6" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.8"/><path d="M18 16 H25 M22 13 L25 16 L22 19" stroke="#DC2626" stroke-width="2" stroke-linecap="round"/></svg>`
+          },
+          {
+            id: 2,
+            text: "2. Penjaga gawang menangkap bola.",
+            key: "a",
+            icon: `<svg width="28" height="28" viewBox="0 0 28 28" fill="none"><circle cx="10" cy="14" r="6" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.8"/><rect x="19" y="8" width="6" height="12" rx="2" fill="#0284C7"/></svg>`
+          },
+          {
+            id: 3,
+            text: "3. Bola dipukul tongkat lalu berbelok.",
+            key: "d",
+            icon: `<svg width="28" height="28" viewBox="0 0 28 28" fill="none"><path d="M5 20 L14 14 L22 7" stroke="#DC2626" stroke-width="2.2" stroke-linecap="round"/><circle cx="14" cy="14" r="4" fill="#FACC15" stroke="#0F172A" stroke-width="1.5"/></svg>`
+          },
+          {
+            id: 4,
+            text: "4. Plastisin ditekan jari menjadi pipih.",
+            key: "c",
+            icon: `<svg width="28" height="28" viewBox="0 0 28 28" fill="none"><ellipse cx="14" cy="20" rx="10" ry="4" fill="#EC4899" stroke="#831843" stroke-width="1.5"/><path d="M14 5 V14" stroke="#FDBA74" stroke-width="4" stroke-linecap="round"/></svg>`
+          }
+        ];
+
+        const effects = [
+          { id: "a", text: "a. Benda bergerak menjadi diam" },
+          { id: "b", text: "b. Benda diam menjadi bergerak" },
+          { id: "c", text: "c. Bentuk benda berubah" },
+          { id: "d", text: "d. Arah gerak benda berubah" }
+        ];
+
+        const usedEffects = new Set(Object.values(state.q2Matches).filter(Boolean));
+        const availableEffects = effects.filter(ef => !usedEffects.has(ef.id));
+        const allPlaced = events.every(ev => state.q2Matches[ev.id]);
+
+        const card = document.createElement("section");
+        card.className = "page-card";
+        card.innerHTML = `
+          <div class="page-header">
+            <div>
+              <div class="page-kicker">Kuis · Soal 2 dari 3 · Menjodohkan</div>
+              <h1>Pasangkan Kejadian dengan Pengaruh Gaya yang Tepat</h1>
+            </div>
+            <span style="font-size:0.9rem; color:var(--text-muted); font-variant-numeric:tabular-nums;">Percobaan: ${state.q2Attempts}</span>
+          </div>
+
+          <p>Seret (drag) kartu pengaruh gaya ke kotak kejadian yang sesuai, atau klik kartu lalu klik kotak pasangannya:</p>
+
+          <div>
+            <div style="font-size:0.9rem; font-weight:700; margin-bottom:6px; color:var(--text-secondary);">Pilihan Pengaruh Gaya:</div>
+            <div id="q2-bank" class="bank-area"></div>
+          </div>
+
+          <div id="q2-slots" class="match-grid"></div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:10px;">
+            <button type="button" id="q2-check" class="btn btn-primary" ${(!allPlaced || state.q2Completed) ? "disabled" : ""}>Periksa Jawaban</button>
+            ${state.q2Feedback === "wrong" ? `<button type="button" id="q2-retry" class="btn btn-outline">Coba Lagi</button>` : ""}
+            ${state.q2Attempts >= 2 && !state.q2Completed ? `<button type="button" id="q2-read-again" class="btn btn-secondary">Baca Lagi (P06)</button>` : ""}
+            ${state.q2Completed ? `<button type="button" id="q2-next" class="btn btn-success">Lanjut ke Soal 3 ▶</button>` : ""}
+          </div>
+
+          <div id="q2-fb" class="feedback-box ${state.q2Feedback ? (state.q2Feedback === "correct" ? "feedback-success" : "feedback-warn") : "is-hidden"}">
+            <span class="feedback-icon">${state.q2Feedback === "correct" ? "✓" : "!"}</span>
+            <span>${state.q2Feedback === "correct" ? "Tepat! Keempat pasangan benar. Gaya dapat mengubah gerak dan bentuk benda." : "Ada pasangan yang belum tepat. Tanyakan pada dirimu: apa yang berubah pada bendanya, geraknya atau bentuknya?"}</span>
+          </div>
+        `;
+        mainStage.appendChild(card);
+
+        const bankEl = document.getElementById("q2-bank");
+        if (availableEffects.length === 0) {
+          bankEl.innerHTML = `<span style="color:var(--text-muted); font-size:0.9rem;">Semua kartu pengaruh sudah dipasangkan. Tekan Periksa Jawaban.</span>`;
+        } else {
+          availableEffects.forEach(ef => {
+            const chip = document.createElement("div");
+            chip.className = "drag-chip" + (state.q2PickedOption === ef.id ? " is-picked" : "");
+            chip.draggable = true;
+            chip.textContent = ef.text;
+            chip.addEventListener("dragstart", (e) => {
+              e.dataTransfer.setData("text/plain", ef.id);
+              state.q2PickedOption = ef.id;
+            });
+            chip.addEventListener("click", () => {
+              state.q2PickedOption = (state.q2PickedOption === ef.id) ? null : ef.id;
+              renderQ2();
+            });
+            bankEl.appendChild(chip);
+          });
+        }
+
+        const slotsEl = document.getElementById("q2-slots");
+        events.forEach(ev => {
+          const matchedId = state.q2Matches[ev.id];
+          const locked = state.q2Locked[ev.id];
+          const matchedObj = effects.find(ef => ef.id === matchedId);
+
+          const slot = document.createElement("div");
+          slot.className = "match-slot";
+          slot.innerHTML = `
+            <div style="display:flex; align-items:center; gap:10px;">
+              ${ev.icon}
+              <strong style="font-size:0.98rem;">${ev.text}</strong>
+            </div>
+            <div class="drop-zone ${locked ? "is-locked" : (matchedObj ? "has-item" : "")}">
+              <span>${matchedObj ? matchedObj.text : "Letakkan atau klik untuk memilih pasangan..."}</span>
+              ${(matchedObj && !locked) ? `<button type="button" class="chip-remove" aria-label="Lepas pasangan">✕</button>` : (locked ? `<span style="font-weight:800;">✓</span>` : "")}
+            </div>
+          `;
+
+          const dz = slot.querySelector(".drop-zone");
+          dz.addEventListener("dragover", (e) => {
+            if (!locked) {
+              e.preventDefault();
+              slot.classList.add("is-over");
+            }
+          });
+          dz.addEventListener("dragleave", () => slot.classList.remove("is-over"));
+          dz.addEventListener("drop", (e) => {
+            e.preventDefault();
+            slot.classList.remove("is-over");
+            if (locked) return;
+            const droppedId = e.dataTransfer.getData("text/plain") || state.q2PickedOption;
+            if (droppedId) {
+              Object.keys(state.q2Matches).forEach(k => {
+                if (!state.q2Locked[k] && state.q2Matches[k] === droppedId) state.q2Matches[k] = null;
+              });
+              state.q2Matches[ev.id] = droppedId;
+              state.q2PickedOption = null;
+              renderQ2();
+            }
+          });
+
+          dz.addEventListener("click", (e) => {
+            if (e.target.classList.contains("chip-remove")) {
+              state.q2Matches[ev.id] = null;
+              renderQ2();
+              return;
+            }
+            if (locked) return;
+            if (state.q2PickedOption) {
+              Object.keys(state.q2Matches).forEach(k => {
+                if (!state.q2Locked[k] && state.q2Matches[k] === state.q2PickedOption) state.q2Matches[k] = null;
+              });
+              state.q2Matches[ev.id] = state.q2PickedOption;
+              state.q2PickedOption = null;
+              renderQ2();
+            }
+          });
+
+          slotsEl.appendChild(slot);
+        });
+
+        document.getElementById("q2-check").addEventListener("click", () => {
+          state.q2Attempts += 1;
+          let correctNow = 0;
+          events.forEach(ev => {
+            if (state.q2Matches[ev.id] === ev.key) {
+              state.q2Locked[ev.id] = true;
+              correctNow += 1;
+            } else {
+              state.q2Matches[ev.id] = null;
+              state.q2Locked[ev.id] = false;
+            }
+          });
+          state.q2CorrectCount = correctNow;
+          if (correctNow === 4) {
+            state.q2Completed = true;
+            state.q2Feedback = "correct";
+          } else {
+            state.q2Feedback = "wrong";
+          }
+          renderQ2();
+        });
+
+        const retryBtn = document.getElementById("q2-retry");
+        if (retryBtn) retryBtn.addEventListener("click", () => {
+          state.q2Feedback = null;
+          renderQ2();
+        });
+        const readBtn = document.getElementById("q2-read-again");
+        if (readBtn) readBtn.addEventListener("click", () => navigateTo("P06"));
+        const nextBtn = document.getElementById("q2-next");
+        if (nextBtn) nextBtn.addEventListener("click", () => navigateTo("Q3"));
+      }
+
+      /* ---------------- Q3 PENGELOMPOKAN ---------------- */
+      function renderQ3() {
+        const examples = [
+          { id: 1, text: "1. Mengangkat ember", answer: "otot", refPage: "P07" },
+          { id: 2, text: "2. Rem sepeda memperlambat roda", answer: "gesek", refPage: "P07" },
+          { id: 3, text: "3. Karet ketapel ditarik lalu dilepas", answer: "pegas", refPage: "P08" },
+          { id: 4, text: "4. Paku menempel pada magnet", answer: "magnet", refPage: "P08" },
+          { id: 5, text: "5. Apel jatuh dari pohon", answer: "gravitasi", refPage: "P09" }
+        ];
+
+        const groups = [
+          {
+            id: "otot",
+            label: "Gaya otot",
+            icon: `<svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#059669" stroke-width="2.2"><path d="M5 19 L12 8 L21 15" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+          },
+          {
+            id: "gesek",
+            label: "Gaya gesek",
+            icon: `<svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#D97706" stroke-width="2.2"><line x1="3" y1="20" x2="23" y2="20"/><rect x="7" y="10" width="12" height="9" rx="2"/></svg>`
+          },
+          {
+            id: "pegas",
+            label: "Gaya pegas",
+            icon: `<svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#0284C7" stroke-width="2.2"><path d="M7 4 L19 8 L7 12 L19 16 L7 20" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+          },
+          {
+            id: "magnet",
+            label: "Gaya magnet",
+            icon: `<svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#DC2626" stroke-width="2.5"><path d="M7 6 V14 C7 19, 19 19, 19 14 V6" stroke-linecap="round"/></svg>`
+          },
+          {
+            id: "gravitasi",
+            label: "Gaya gravitasi",
+            icon: `<svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#DC2626" stroke-width="2.2"><circle cx="13" cy="7" r="4"/><path d="M13 13 V22 M9 18 L13 22 L17 18" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+          }
+        ];
+
+        const unplaced = examples.filter(ex => !state.q3Placements[ex.id]);
+        const allPlaced = unplaced.length === 0;
+        const quizStats = computeQuizScore();
+
+        const card = document.createElement("section");
+        card.className = "page-card";
+        card.innerHTML = `
+          <div class="page-header">
+            <div>
+              <div class="page-kicker">Kuis · Soal 3 dari 3 · Pengelompokan</div>
+              <h1>Seret Setiap Contoh ke Macam Gaya yang Tepat</h1>
+            </div>
+            <span style="font-size:0.9rem; color:var(--text-muted); font-variant-numeric:tabular-nums;">Percobaan: ${state.q3Attempts}</span>
+          </div>
+
+          <p>Seret setiap contoh kejadian ke kelompok gaya di bawah ini, atau klik contoh lalu klik kelompok gaya tujuan:</p>
+
+          <div>
+            <div style="font-size:0.9rem; font-weight:700; margin-bottom:6px; color:var(--text-secondary);">Contoh Kejadian:</div>
+            <div id="q3-bank" class="bank-area"></div>
+          </div>
+
+          <div id="q3-groups" class="group-grid-5"></div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:10px;">
+            <button type="button" id="q3-check" class="btn btn-primary" ${(!allPlaced || state.q3Completed) ? "disabled" : ""}>Periksa Jawaban</button>
+            ${state.q3Feedback === "wrong" ? `<button type="button" id="q3-retry" class="btn btn-outline">Coba Lagi</button>` : ""}
+            <span id="q3-read-buttons" style="display:inline-flex; gap:8px; flex-wrap:wrap;"></span>
+          </div>
+
+          <div id="q3-fb" class="feedback-box ${state.q3Feedback ? (state.q3Feedback === "correct" ? "feedback-success" : "feedback-warn") : "is-hidden"}">
+            <span class="feedback-icon">${state.q3Feedback === "correct" ? "✓" : "!"}</span>
+            <span>${state.q3Feedback === "correct" ? "Hebat! Kamu sudah bisa mengelompokkan macam gaya dengan benar." : "Ada contoh yang belum pas. Baca lagi ciri tiap gaya: otot dari tubuh, gesek karena bersentuhan, pegas kembali ke bentuk semula, magnet menarik besi, gravitasi menarik ke bawah."}</span>
+          </div>
+
+          ${state.q3Completed ? `
+            <div class="score-summary">
+              <h3>Ringkasan Hasil Belajar Kuis</h3>
+              <p>Selamat, kamu telah menyelesaikan seluruh kuis! Skor akhir kamu: <strong style="font-size:1.25rem; color:var(--accent-primary);">${quizStats.points}/100</strong></p>
+              <div class="score-grid">
+                <div class="score-cell">
+                  <strong>Soal 1 (Pilihan Ganda)</strong><br/>
+                  <span>${state.q1Correct ? "✓ Benar" : "Belum selesai"} (${state.q1Attempts}x coba)</span>
+                </div>
+                <div class="score-cell">
+                  <strong>Soal 2 (Menjodohkan)</strong><br/>
+                  <span>${state.q2CorrectCount}/4 pasangan tepat (${state.q2Attempts}x coba)</span>
+                </div>
+                <div class="score-cell">
+                  <strong>Soal 3 (Pengelompokan)</strong><br/>
+                  <span>${state.q3CorrectCount}/5 contoh tepat (${state.q3Attempts}x coba)</span>
+                </div>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:4px;">
+                <button type="button" id="q3-repeat-materi" class="btn btn-outline">Ulangi Materi (P05)</button>
+                <button type="button" id="q3-to-ref" class="btn btn-primary">Lanjut ke Referensi (P11) ▶</button>
+              </div>
+            </div>
+          ` : ""}
+        `;
+        mainStage.appendChild(card);
+
+        const bankEl = document.getElementById("q3-bank");
+        if (unplaced.length === 0) {
+          bankEl.innerHTML = `<span style="color:var(--text-muted); font-size:0.9rem;">Semua contoh sudah ditempatkan.</span>`;
+        } else {
+          unplaced.forEach(ex => {
+            const chip = document.createElement("div");
+            chip.className = "drag-chip" + (state.q3PickedExample === ex.id ? " is-picked" : "");
+            chip.draggable = true;
+            chip.textContent = ex.text;
+            chip.addEventListener("dragstart", (e) => {
+              e.dataTransfer.setData("text/plain", String(ex.id));
+              state.q3PickedExample = ex.id;
+            });
+            chip.addEventListener("click", () => {
+              state.q3PickedExample = (state.q3PickedExample === ex.id) ? null : ex.id;
+              renderQ3();
+            });
+            bankEl.appendChild(chip);
+          });
+        }
+
+        const groupsEl = document.getElementById("q3-groups");
+        groups.forEach(g => {
+          const col = document.createElement("div");
+          col.className = "group-col";
+          const placedHere = examples.filter(ex => state.q3Placements[ex.id] === g.id);
+
+          col.innerHTML = `
+            <div class="group-col-head">
+              ${g.icon}
+              <div class="group-col-title">${g.label}</div>
+            </div>
+            <div class="group-items"></div>
+          `;
+          const itemsBox = col.querySelector(".group-items");
+          if (placedHere.length === 0) {
+            itemsBox.innerHTML = `<span style="font-size:0.82rem; color:var(--text-muted); text-align:center; margin:auto 0;">Letakkan di sini</span>`;
+          } else {
+            placedHere.forEach(ex => {
+              const locked = state.q3Locked[ex.id];
+              const pChip = document.createElement("div");
+              pChip.className = "placed-chip" + (locked ? " is-locked" : "");
+              pChip.innerHTML = `
+                <span>${ex.text}</span>
+                ${!locked ? `<button type="button" class="chip-remove" aria-label="Hapus">✕</button>` : `<span style="font-weight:800;">✓</span>`}
+              `;
+              const rm = pChip.querySelector(".chip-remove");
+              if (rm) {
+                rm.addEventListener("click", (e) => {
+                  e.stopPropagation();
+                  state.q3Placements[ex.id] = null;
+                  renderQ3();
+                });
+              }
+              itemsBox.appendChild(pChip);
+            });
+          }
+
+          col.addEventListener("dragover", (e) => {
+            e.preventDefault();
+            col.classList.add("is-over");
+          });
+          col.addEventListener("dragleave", () => col.classList.remove("is-over"));
+          col.addEventListener("drop", (e) => {
+            e.preventDefault();
+            col.classList.remove("is-over");
+            const droppedId = Number(e.dataTransfer.getData("text/plain")) || state.q3PickedExample;
+            if (droppedId && !state.q3Locked[droppedId]) {
+              state.q3Placements[droppedId] = g.id;
+              state.q3PickedExample = null;
+              renderQ3();
+            }
+          });
+          col.addEventListener("click", () => {
+            if (state.q3PickedExample && !state.q3Locked[state.q3PickedExample]) {
+              state.q3Placements[state.q3PickedExample] = g.id;
+              state.q3PickedExample = null;
+              renderQ3();
+            }
+          });
+
+          groupsEl.appendChild(col);
+        });
+
+        if (state.q3Attempts >= 2 && !state.q3Completed) {
+          const readContainer = document.getElementById("q3-read-buttons");
+          const pages = state.q3WrongGroups.length ? [...new Set(state.q3WrongGroups)] : ["P07", "P08", "P09"];
+          pages.forEach(pg => {
+            const b = document.createElement("button");
+            b.type = "button";
+            b.className = "btn btn-secondary";
+            b.textContent = `Baca Lagi (${pg})`;
+            b.addEventListener("click", () => navigateTo(pg));
+            readContainer.appendChild(b);
+          });
+        }
+
+        document.getElementById("q3-check").addEventListener("click", () => {
+          state.q3Attempts += 1;
+          let correctNow = 0;
+          const wrongPages = [];
+          examples.forEach(ex => {
+            if (state.q3Placements[ex.id] === ex.answer) {
+              state.q3Locked[ex.id] = true;
+              correctNow += 1;
+            } else {
+              state.q3Placements[ex.id] = null;
+              state.q3Locked[ex.id] = false;
+              wrongPages.push(ex.refPage);
+            }
+          });
+          state.q3WrongGroups = wrongPages;
+          state.q3CorrectCount = correctNow;
+          if (correctNow === 5) {
+            state.q3Completed = true;
+            state.q3Feedback = "correct";
+          } else {
+            state.q3Feedback = "wrong";
+          }
+          renderQ3();
+        });
+
+        const retryBtn = document.getElementById("q3-retry");
+        if (retryBtn) retryBtn.addEventListener("click", () => {
+          state.q3Feedback = null;
+          renderQ3();
+        });
+
+        const repBtn = document.getElementById("q3-repeat-materi");
+        if (repBtn) repBtn.addEventListener("click", () => navigateTo("P05"));
+        const refBtn = document.getElementById("q3-to-ref");
+        if (refBtn) refBtn.addEventListener("click", () => navigateTo("P11"));
+      }
+
+      /* ---------------- P11 REFERENSI (Tanpa gambar sesuai storyboard) ---------------- */
+      function renderP11() {
+        const card = document.createElement("section");
+        card.className = "page-card";
+        card.innerHTML = `
+          <div class="page-header">
+            <div>
+              <div class="page-kicker">P11 · Informasi Sumber</div>
+              <h1>Referensi dan Sumber Aset</h1>
+            </div>
+          </div>
+
+          <ol class="ref-list">
+            <li>Kemendikbudristek, <em>Buku Siswa IPAS SD Kelas IV</em>, bab Gaya di Sekitar Kita.</li>
+            <li>RPP/modul ajar IPAS Kelas IV milik guru (Habibah Maulidiyah Wardah, S.Pd – SDN Candibinangun II).</li>
+            <li>Ilustrasi dan animasi SVG interaktif buatan penyusun.</li>
+            <li>Ikon antarmuka vektor bersih buatan penyusun (berlisensi terbuka, seluruh aset terintegrasi dalam satu berkas HTML).</li>
+          </ol>
+
+          <div class="info-block" style="margin-top: auto;">
+            <h3>Ketentuan Penggunaan</h3>
+            <p class="lead-text">Media ini digunakan untuk pembelajaran di kelas. Media tanpa audio dan video, tidak memuat foto atau nama murid.</p>
+          </div>
+        `;
+        mainStage.appendChild(card);
+      }
+
+      function escapeAttr(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/"/g, "&quot;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;");
+      }
+
+      render();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "name": "Gaya di Sekitar Kita - MPI IPAS Kelas IV",
+  "description": "Media Pembelajaran Interaktif IPAS Fase B Kelas IV SD tentang pengertian gaya, pengaruh gaya, dan macam-macam gaya lengkap dengan simulasi dan kuis.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
